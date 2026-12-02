@@ -1,26 +1,7 @@
-# SP4
-## ideas
-### card collection game
-- Theme
-- ?
-- Game design:
-    - trading
-    - trade up/upgrades
-    - card rarities
-    - battle system/gameplay
-        - ?
-    - pack opening/drops
-    - card quality
-    - card upgrades with chance of failure
-    - shop
-        - in-game currency
-- Technical details
-    - game client
-    - matchmaking server
-    - game server
-        - handles drops
-        - handles trade-up and upgrades
-        -
-    - battle server
-        - handles battles to prevent cheating
-        - 
+# SP4 - The Deckbuilder
+## Idea
+Have you ever been defeated by a deck of cards in a TCG, you had never even heard about? Have you ever wondered: "I could have won, if just I knew about that kind of deck" ?
+
+Then this is the solutuion for you.
+
+TCGDeckMaster will keep you updated about new and most used decks in many (if not most) of the popular TCGs out there.
