@@ -1,0 +1,41 @@
+@startuml
+object TradingCardGame
+
+object Pokemon
+object OnePiece
+object Yu-Gi-Oh
+
+object Tournament
+object TournamentStatistics
+object Match
+object Player
+object DeckRules
+
+
+object Deck
+object Card
+object CardInfo
+
+Pokemon --|> TradingCardGame:"is-a"
+OnePiece --|> TradingCardGame:"is-a"
+Yu-Gi-Oh --|> TradingCardGame:"is-a"
+
+TradingCardGame o- Deck:"1..*"
+TradingCardGame o- Card:"1..*"
+TradingCardGame o- Tournament:"0..*"
+TradingCardGame *- DeckRules:1..1
+
+
+Player o--"1..*" Deck
+
+Tournament "1..*" o-- Player
+Tournament "1..*" o-- Match
+Tournament *-- TournamentStatistics:1..1
+Match "2..2" o- Player
+
+Deck "1..*" o-- Card
+
+Card *- CardInfo:"1..1"
+
+
+@enduml
