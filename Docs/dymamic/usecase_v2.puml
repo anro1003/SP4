@@ -1,0 +1,60 @@
+@startuml
+
+actor user
+
+
+usecase "Choose Trading Card Game" as UC1
+usecase "Card Database" as UC4
+usecase "Card Search" as UC4.1
+usecase "Show decks using this card" as UC4.2
+usecase "Deckstatisics Viewer" as UC2
+usecase "Show best decks" as UC2.1
+usecase "Choose Deck to see" as UC2.2
+usecase "Show Counter Decks To Selected Deck" as UC2.2.2
+usecase "Tournament Data for deck" as UC2.2.1
+usecase "Show my decks" as UC3
+usecase "Create new deck" as UC3.1
+usecase "Deckeditor" as UC3.4
+usecase "Edit deck" as UC3.5
+usecase "Save deck" as UC3.1.1
+usecase "Clear all card from deck" as UC3.1.2
+usecase "Delete deck" as UC3.2
+usecase "Share deck" as UC3.3
+usecase "Copy to "My Decks"" as UC5
+usecase "See Card Recommendations" as UC6
+usecase "Add recommended card to deck" as UC7
+
+user --> UC1
+UC1 --> UC2
+UC1 --> UC3
+UC1 --> UC4
+
+UC2 --> UC2.1
+UC2.1 --> UC2.2
+UC2.2 --> UC5
+UC2.2 --> UC2.2.1
+UC2.2 --> UC2.2.2
+UC2.2.2 -> UC2.2
+
+UC3 --> UC3.1
+UC3 --> UC3.2
+UC3 --> UC3.3
+
+UC3.1 --> UC3.4
+UC3.4 --> UC3.1.2
+
+UC3.4 --> UC3.1.1
+UC3.4 --> UC6
+UC3 --> UC3.5
+UC3.5 --> UC3.4
+
+UC3.1.1 --> UC3
+
+UC4 --> UC4.1
+UC4.1 --> UC4.2
+UC4.2 --> UC2.2
+
+UC6 --> UC7
+
+
+@enduml
