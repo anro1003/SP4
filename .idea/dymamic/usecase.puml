@@ -1,0 +1,32 @@
+@startuml
+
+actor user
+usecase "Opret bruger" as UC1
+usecase "Log ind" as UC2
+usecase "Valg af spil" as UC3
+usecase "Byg et sæt af kort" as UC4
+usecase "Se turneringsdata" as UC5
+usecase "Gem sæt af kort" as UC6
+usecase "vis mest populære sæt af kort" as UC7
+usecase "vis de bedste sæt kort imod de mest populære" as UC8
+usecase "søg efter kort" as UC9
+usecase "Vis anbefalinger af bedste kort" as UC10
+usecase "se gemte sæt af kort" as UC11
+
+
+user --> UC1
+UC1 --> UC2
+UC2 --> UC3
+UC3 --> UC4
+UC3 --> UC5
+UC4 --> UC6
+UC4 --> UC9
+UC4 --> UC10
+UC4 --> UC11
+UC5 --> UC7
+UC7 --> UC8
+
+
+
+
+@enduml

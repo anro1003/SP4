@@ -1,0 +1,35 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+class User
+abstract class Card
+abstract class Deck
+class GUI
+class MetaAnalyzer
+class Deckbuilder
+class TournamentClient
+class CardClient
+class DeckStatistics
+class CardStatitics
+class TournamentData
+class CardData
+
+User --|> GUI
+User --|> Deck
+Deck--|> Card: has 0
+GUI --|> Deckbuilder
+GUI --|> MetaAnalyzer
+MetaAnalyzer <|-- TournamentData
+MetaAnalyzer <|-- CardData
+Deckbuilder <|-- TournamentData
+Deckbuilder <|-- CardData
+TournamentClient --|> TournamentData
+CardClient --|> CardData
+MetaAnalyzer --|> DeckStatistics
+MetaAnalyzer --|> CardStatitics
+Deckbuilder --|> DeckStatistics
+Deckbuilder --|> CardStatitics
+
+
+
+@enduml
