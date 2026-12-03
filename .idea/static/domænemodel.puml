@@ -1,0 +1,19 @@
+@startuml
+object User
+object TCG
+object Pokemon
+object OnePiece
+object MetaAnalyzer
+object DeckBuilder
+
+User--TCG
+TCG*--Pokemon
+TCG*--OnePiece
+Pokemon*--MetaAnalyzer
+Pokemon *-- DeckBuilder
+OnePiece*--MetaAnalyzer
+OnePiece *-- DeckBuilder
+
+
+
+@enduml
