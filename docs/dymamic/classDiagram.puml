@@ -1,0 +1,145 @@
+@startuml
+'https://plantuml.com/class-diagram
+allowmixing
+'Interfaces
+interface CardDataApi{
+}
+interface TournamentDataApi {
+}
+
+'ENUMS
+enum CardType{
+POKEMON
+YUGIOH
+}
+
+'Classes
+abstract Card{
+-String name
+-image cardImage
+-CardType cardType
+}
+class YuGiOhCard{
+}
+class PokemonCard{
+}
+
+abstract Controller{
+}
+class User {
+}
+class Deck {
+}
+class Tournament{
+}
+class FileIO{
++{static} String readFile(String Path)
++{static} ArrayList<String> readLines(String Path)
++{static} void writeFile (String Path, Boolean Append)
+}
+
+
+'FXML-filer
+'artifact "LogInView.fxml" as LoginView <<FXML>>
+'artifact "DeckEditorView.fxml" as DeckEditorView <<FXML>>
+'artifact "MyDecksView.fxml" as MyDecksView <<FXML>>
+'artifact "DeckStatisticsView" as DeckStatisticsView <<FXML>>
+'artifact "DeckView" as DeckView <<FXML>>
+'artifact "CardDBView" as CardDBView <<FXML>>
+
+'Controllers
+class LogInController <<Controller>> {
+}
+class MyDecksController <<Controller>> {
+}
+class DeckEditorController <<Controller>> {
+}
+class DeckStatisticsController <<Controller>> {
+}
+class DeckController <<Controller>> {
+}
+class CardDBController <<Controller>> {
+}
+
+'Models
+class LogInModel <<Model>> {
+}
+class MyDecksModel <<Model>> {
+}
+class DeckEditorModel <<Model>> {
+}
+class DeckStatisticsModel <<Model>> {
+}
+class DeckModel <<Model>> {
+}
+class CardDBModel <<Model>> {
+}
+
+'Other
+class SessionManager <<(S,#FF7700)Singleton>> {
++{static} SessionManager singleton
+}
+class SceneManager <<(S,#FF7700)Singleton>> {
++{static} SceneManager singleton
+- HashMap <String,Controller>
++ Controller getController()
++ void changeSceneTo(String controllerName)
+}
+class TCGDatabaseManager <<(S,#FF7700)Singleton>> {
++{static} TCGDatabaseManager singleton
+}
+
+'Api
+abstract Api{
+-CardType cardType
+}
+class LimitlessApi{
+}
+class YGOProDeckApi{
+}
+
+'Relations
+Deck o-- Card : 1..*
+User o-- Deck : 1..*
+'LoginView o-- LogInController : 1..1
+'DeckEditorView o-- DeckEditorController : 1..1
+'MyDecksView o-- MyDecksController : 1..1
+'DeckStatisticsView o-- DeckStatisticsController : 1..1
+'DeckView o-- DeckController : 1..1
+'CardDBView o-- CardDBController : 1..1
+LogInController o-- LogInModel : 1..1
+MyDecksController o-- MyDecksModel : 1..1
+DeckEditorController o-- DeckEditorModel : 1..1
+DeckStatisticsController o-- DeckStatisticsModel : 1..1
+DeckController o-- DeckModel : 1..1
+CardDBController o-- CardDBModel : 1..1
+SessionManager o-- User : 0..1
+LogInModel --> SessionManager : uses
+SceneManager o-- Controller : 0..*
+Controller <|-- LogInController
+Controller <|-- MyDecksController
+Controller <|-- DeckEditorController
+Controller <|-- DeckStatisticsController
+Controller <|-- DeckController
+Controller <|-- CardDBController
+MyDecksModel --> SessionManager : uses
+Api <|-- LimitlessApi
+Api <|-- YGOProDeckApi
+Card <|-- YuGiOhCard
+Card <|-- PokemonCard
+CardType --* Card : 1..1
+LimitlessApi ..|> TournamentDataApi
+YGOProDeckApi ..|> CardDataApi
+CardType --* Api : 1..1
+CardDBModel --> TCGDatabaseManager
+DeckStatisticsModel --> TCGDatabaseManager
+DeckEditorModel --> TCGDatabaseManager
+DeckModel --> TCGDatabaseManager
+TCGDatabaseManager o-- Deck : 0..*
+TCGDatabaseManager o-- Card : 0..*
+TCGDatabaseManager o--- Api : 0..*
+TCGDatabaseManager o-- Tournament :0..*
+Tournament o-- Deck : 1..*
+TCGDatabaseManager --> FileIO
+
+@enduml
