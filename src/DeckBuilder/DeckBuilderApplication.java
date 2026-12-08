@@ -9,16 +9,20 @@ import javafx.fxml.FXMLLoader;
 import java.io.IOException;
 
 public class DeckBuilderApplication extends Application {
+    private static Stage g_primaryStage;
     public static void main(String[] args) {
         launch(args);
     }
 
     @Override
     public void start(Stage primaryStage) throws IOException {
+        DeckBuilderApplication.g_primaryStage = primaryStage;
         primaryStage.setTitle("Deckbuilder");
-        Parent root = FXMLLoader.load(getClass().getResource("/ui/LogInView.fxml"));
-        primaryStage.setScene(new Scene(root));
         primaryStage.show();
+    }
+
+    public static Stage getApplicationStage(){
+        return DeckBuilderApplication.g_primaryStage;
     }
 
 }
