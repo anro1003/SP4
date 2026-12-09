@@ -1,5 +1,6 @@
 package DeckBuilder.controllers;
 
+import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -8,8 +9,17 @@ import java.io.IOException;
 
 public abstract class Controller {
     protected Scene scene;
-    public Controller(String resourcePath) throws IOException {
-        Parent root = FXMLLoader.load(getClass().getResource(resourcePath));
-        this.scene = new Scene(root);
+    private String fxmlPath;
+    public Controller(String resourcePath)
+    {
+        this.fxmlPath = resourcePath;
+    }
+    public Scene getScene()
+    {
+        return this.scene;
+    }
+    public String getFxmlPath()
+    {
+        return this.fxmlPath;
     }
 }
