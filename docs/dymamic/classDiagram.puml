@@ -12,6 +12,23 @@ enum CardType{
 POKEMON
 YUGIOH
 }
+enum YugiohCardType {
+QUICKPLAY_SPELL
+CONTINUOUS_SPELL
+SPELL
+FIELD_SPELL
+CONTINUOUS_TRAP
+COUNTER_TRAP
+TRAP
+EFFECT_MONSTER
+NORMAL_MONSTER
+RITUAL_MONSTER
+PENDULUM_MONSTER
+SYNCHRO_MONSTER
+FUSION_MONSTER
+XYZ_MONSTER
+LINK_MONSTER
+}
 
 'Classes
 abstract Card{
@@ -20,6 +37,16 @@ abstract Card{
 -CardType cardType
 }
 class YuGiOhCard{
+-String cardEffect
+-String attribute
+-int level
+-int rank
+-String monsterType
+-int pendulumScale
+-String cardDescription
+-int attack
+-int defense
+-int linkLevel
 }
 class PokemonCard{
 }
@@ -60,6 +87,8 @@ class DeckController <<Controller>> {
 }
 class CardDBController <<Controller>> {
 }
+class GameController <<Controller>> {
+}
 
 'Models
 class LogInModel <<Model>> {
@@ -73,6 +102,8 @@ class DeckStatisticsModel <<Model>> {
 class DeckModel <<Model>> {
 }
 class CardDBModel <<Model>> {
+}
+class GameModel <<Model>> {
 }
 
 'Other
@@ -122,6 +153,7 @@ Controller <|-- DeckEditorController
 Controller <|-- DeckStatisticsController
 Controller <|-- DeckController
 Controller <|-- CardDBController
+Controller <|-- GameController
 MyDecksModel --> SessionManager : uses
 Api <|-- LimitlessApi
 Api <|-- YGOProDeckApi
@@ -141,5 +173,7 @@ TCGDatabaseManager o--- Api : 0..*
 TCGDatabaseManager o-- Tournament :0..*
 Tournament o-- Deck : 1..*
 TCGDatabaseManager --> FileIO
-
+GameController o-- GameModel : 1..1
+GameModel --> SessionManager : uses
+YuGiOhCard *-- YugiohCardType
 @enduml
