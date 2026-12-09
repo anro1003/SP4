@@ -49,6 +49,26 @@ class YuGiOhCard{
 -int linkLevel
 }
 class PokemonCard{
+-String CardType
+-String CardMechanic
+-String PokemonCard
+-String EnergyCard
+-String TrainerCard
+-String StadiumCard
+-int hp
+-String Attack
+-int attackDamage
+-String AttackDescription
+-String Ability
+-String AbilityDescription
+-String MechanicDescription
+-String Illustrator
+-String Weakness
+-int WeaknessCost
+-String Resistance
+-String ResistanceCost
+-String Retreat
+-int RetreatCost
 }
 
 abstract Controller{
