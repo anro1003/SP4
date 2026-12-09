@@ -17,7 +17,8 @@ public class LogInController extends Controller {
     @FXML
     private Button testBtn;
     public LogInController() throws IOException {
-        super ("/ui/LogInView.fxml");
+        String resourcePath = "/ui/LogInView.fxml";
+        super (resourcePath);
     }
     @FXML
     private void onLabelClick(ActionEvent event){

@@ -1,5 +1,7 @@
 package DeckBuilder;
 
+import DeckBuilder.Singletons.SceneManager;
+import DeckBuilder.controllers.LogInController;
 import javafx.application.Application;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -19,6 +21,8 @@ public class DeckBuilderApplication extends Application {
         DeckBuilderApplication.g_primaryStage = primaryStage;
         primaryStage.setTitle("Deckbuilder");
         primaryStage.show();
+        SceneManager.singleton.ChangeScene("LogInView");
+
     }
 
     public static Stage getApplicationStage(){
