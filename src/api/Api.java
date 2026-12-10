@@ -35,9 +35,23 @@ public abstract class Api
         return new ApiResponse(apiClient.send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8)));
     }
 
-    public ApiResponse post(String endpoint, String body)
+    public ApiResponse post(String endpoint, String body) throws java.lang.InterruptedException,IOException
     {
-        return null;
+        String url = baseUrl+"/"+endpoint;
+        boolean isBodyEmpty = body.isBlank();
+        HttpClient apiClient = HttpClient.newHttpClient();
+
+        /*
+         * In case you have questions as to what the heck is going on below
+         * The "GET" part just shows that we want to make a HTTP GET request instead of any of the other types (I.e POST,QUERY,OPTIONS, etc...)
+         */
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(url))
+                .POST(isBodyEmpty ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(body))
+                .build();
+
+        return new ApiResponse(apiClient.send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8)));
     }
 
     public String getBaseUrl()
