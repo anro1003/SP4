@@ -20,7 +20,7 @@ public class SceneManager {
 
     }
 
-    public void ChangeScene(String fxmlName) throws UINotFoundException
+    public void changeScene(String fxmlName) throws UINotFoundException
     {
         try {
             Parent root = FXMLLoader.load(getClass().getResource(SceneManager.fxmlDir + fxmlName + ".fxml"));
