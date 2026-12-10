@@ -1,28 +1,87 @@
 package DeckBuilder.controllers;
 
+import DeckBuilder.Singletons.SceneManager;
+import DeckBuilder.Singletons.SessionManager;
+import DeckBuilder.models.LogInModel;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-
-import java.io.IOException;
+import javafx.scene.control.*;
 
 
-public class LogInController extends Controller {
+public class LogInController {
     @FXML
-    private Label helloWorldLabel;
+    private TextField visiblePasswordTextField;
     @FXML
-    private Button testBtn;
-    public LogInController() throws IOException {
-        String resourcePath = "/ui/LogInView.fxml";
-        super (resourcePath);
+    private PasswordField passwordField;
+    @FXML
+    private Button togglePasswordButton;
+    @FXML
+    private Button logInButton;
+    @FXML
+    private Hyperlink forgotPasswordHyperlink;
+    @FXML
+    private Hyperlink createAccountHyperlink;
+    @FXML
+    private TextField usernameTextField;
+
+    private LogInModel logInModel = new LogInModel(this);
+
+    @FXML
+    private void togglePasswordVisibility(ActionEvent actionEvent) {
+        if (passwordField.isVisible()) {
+            visiblePasswordTextField.setText(passwordField.getText());
+            passwordField.setVisible(false);
+            passwordField.setManaged(false);
+            visiblePasswordTextField.setVisible(true);
+            visiblePasswordTextField.setManaged(true);
+        } else {
+            passwordField.setText(visiblePasswordTextField.getText());
+            visiblePasswordTextField.setVisible(false);
+            visiblePasswordTextField.setManaged(false);
+            passwordField.setVisible(true);
+            passwordField.setManaged(true);
+        }
     }
+
     @FXML
-    private void onLabelClick(ActionEvent event){
-        String labelText = ((Label)event.getSource()).getText();
-        System.out.println(labelText);
+    private void handleLogin(ActionEvent actionEvent) {
+        String username = usernameTextField.getText();
+        String password = passwordField.isVisible() ? passwordField.getText() : visiblePasswordTextField.getText();
+
+        if (username.isBlank() || password.isBlank()) {
+            showError("Please enter username and password");
+            return;
+        }
+
+        boolean success = logInModel.logIn(username,password);
+
+        if (success) {
+            System.out.println("Login successful");
+            SceneManager.singleton.changeScene("GameView");
+
+        } else {
+            showError("Invalid username or password");
+        }
+
+    }
+
+    @FXML
+    public void handleForgotPassword(ActionEvent actionEvent) {
+    }
+
+    @FXML
+    public void handleCreateAccount(ActionEvent actionEvent) {
+    }
+
+    private void showError(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+
+        alert.setTitle("Login Error");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+
+        alert.showAndWait();
     }
 }
+
+

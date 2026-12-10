@@ -21,7 +21,7 @@ public class DeckBuilderApplication extends Application {
         DeckBuilderApplication.g_primaryStage = primaryStage;
         primaryStage.setTitle("Deckbuilder");
         primaryStage.show();
-        SceneManager.singleton.ChangeScene("LogInView");
+        SceneManager.singleton.changeScene("LogInView");
 
     }
 
