@@ -29,4 +29,9 @@ public class SessionManager {
     public String getSelectedTCG(){
         return selectedTCG;
     }
+
+    public void logout() {
+        this.loggedInUser = null;
+        this.selectedTCG = null;
+    }
 }
