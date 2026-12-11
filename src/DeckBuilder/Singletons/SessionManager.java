@@ -6,6 +6,7 @@ public class SessionManager {
 
     public static final SessionManager singleton = new SessionManager();
     private User loggedInUser;
+    private String selectedTCG;
     private SessionManager()
     {
 
@@ -15,8 +16,17 @@ public class SessionManager {
     {
         this.loggedInUser = user;
     }
+
     public User getUser()
     {
         return this.loggedInUser;
+    }
+
+    public void setSelectedTCG(String tcg) {
+        this.selectedTCG = tcg;
+    }
+
+    public String getSelectedTCG(){
+        return selectedTCG;
     }
 }
