@@ -1,6 +1,9 @@
 package api;
 
 import DeckBuilder.DTO.Card;
+import DeckBuilder.exceptions.InvalidJSONException;
+import api.json.JSONData;
+import api.json.JSONParser;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -42,6 +45,14 @@ public class YuGiOhProDeckAPI extends Api implements CardDataAPI
     private ArrayList<Card> parseCardJson(String jsonData)
     {
         //TODO
+        try {
+            JSONData data = JSONParser.parseJson(jsonData);
+        }
+        catch (InvalidJSONException e)
+        {
+            e.printStackTrace();
+            throw new RuntimeException("Failed to parse data from YGOProDeck API - Invalid JSON.. ex: " + e.getMessage());
+        }
         return null;
     }
 }
