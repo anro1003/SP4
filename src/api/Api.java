@@ -1,5 +1,6 @@
 package api;
 
+
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -49,6 +50,7 @@ public abstract class Api
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(url))
                 .POST(isBodyEmpty ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(body))
+                .timeout(java.time.Duration.ofHours(1))
                 .build();
 
         return new ApiResponse(apiClient.send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8)));
