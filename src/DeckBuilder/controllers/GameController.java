@@ -72,7 +72,7 @@ public class GameController {
 
     private void selectTCG(String tcg) {
         model.selectTCG(tcg);
-        SceneManager.singleton.changeScene("DeckEditorView");
+        SceneManager.singleton.changeScene("MenuView");
         System.out.println(SessionManager.singleton.getSelectedTCG());
     }
 }
