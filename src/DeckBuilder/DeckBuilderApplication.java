@@ -22,7 +22,6 @@ public class DeckBuilderApplication extends Application {
         primaryStage.setTitle("Deckbuilder");
         primaryStage.show();
         SceneManager.singleton.changeScene("LogInView");
-
     }
 
     public static Stage getApplicationStage(){
