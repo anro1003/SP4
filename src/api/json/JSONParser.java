@@ -21,11 +21,12 @@ public class JSONParser {
         //String trimmedJson = json.trim().substring(1, json.length() - 1); //remove the starting and ending brackets
         String trimmedJson = json.trim();
         int pos = 0;
+        int c = 0;
         while(true) //Nice and infinite processing :D
         {
             //Locate key
             int keyEnd = pos;
-            String key = null;
+            String key = ""+c;
             if(!keyLess)
             {
                 int keyStart = trimmedJson.indexOf('"',pos)+1;
@@ -73,6 +74,10 @@ public class JSONParser {
                             //DEBUG
                             String d = trimmedJson.substring(valueStart,valueEnd);
                             valueEnd = trimmedJson.indexOf('"',valueEnd+1);
+                            if(valueEnd < 0)
+                            {
+                                throw new InvalidJSONException("Quotes not closed - Invalid JSON");
+                            }
                         }
                     }
                     String stringValue = trimmedJson.substring(valueStart+1, valueEnd);
@@ -100,7 +105,8 @@ public class JSONParser {
                     pos = valEnd;
                     break;
             }
-            int nextPos = trimmedJson.indexOf(',',pos+1);
+            int nextPos = trimmedJson.indexOf(',',pos);
+            c++;
             if(nextPos == -1)
             {
                 //No more data in this layer..
@@ -125,6 +131,10 @@ public class JSONParser {
 
     private static ArrayList<StringIndexRange> findStrings(String json)
     {
+        //THIS IS THE ABSOLUTELY WORST WAY TO DO THIS - RUNNING THIS FUNCTION SLOWS THE CODE TO A CRAWL
+        //A smart person would "eat"/"consume" the json string from start to finish and thereby eliminate this nonsense....
+        //But I took a layer-by-layer approch, which was the worst decision made in this whole project, but I don't have time to fix that now...
+        //But it's a big TO-FIX for version 2.....
         ArrayList<StringIndexRange> ranges = new ArrayList<>();
 
         int pos = json.indexOf('"');
@@ -166,28 +176,73 @@ public class JSONParser {
     private static boolean inString(int index, ArrayList<StringIndexRange> ranges)
     {
         //These two will **ONLY** work if we are doing it in a sorted order...
+        //They do make the code just a tiny bit faster by exiting a little earlier...
+        //I could make an indexer....... That might be smart....
         boolean reachedLargerThanEnd = false;
         boolean reachedSmallerThanStart = false;
 
-        for(StringIndexRange range : ranges)
+        //basically a dumb binary search, but instead of actually searching by halves, we just guess at it's aporximate position and just...
+        //Increment or decrement
+
+        double percentage = ((double)index/ranges.getLast().getEnd());
+        if(percentage > 1.0d)
         {
-            if(range.getEnd() < index)
-            {
-                reachedLargerThanEnd = true;
-            }
-            if(range.getStart() > index)
-            {
-                reachedSmallerThanStart = true;
-            }
+            //Our index is greater than the biggest index in the entire array, so it can't be in a string
+            return false;
+        }
+        int start = 0;
+        boolean lookForward = false;
+        int guessedPlacementInArray = (int)Math.floor((double)ranges.size()*percentage);//(int)Math.floor((double)ranges.size()/2);
 
-            if(range.inRange(index))
-            {
-                return true;
-            }
+        if(ranges.get(guessedPlacementInArray).inRange(index))
+        {
+            return true;
+        }
 
-            if(reachedLargerThanEnd && reachedSmallerThanStart)
+        if(ranges.get(guessedPlacementInArray).getEnd() <= index)
+        {
+            lookForward = true;
+        }
+
+        if(!lookForward)
+        {
+            //We do it in reverse
+            for(int i = guessedPlacementInArray; i >= 0; i--)
             {
-                return false;
+                StringIndexRange range = ranges.get(i);
+                if (range.getEnd() < index) {
+                    reachedLargerThanEnd = true;
+                }
+                if (range.getStart() > index) {
+                    reachedSmallerThanStart = true;
+                }
+                if (range.inRange(index)) {
+                    return true;
+                }
+
+                if (reachedLargerThanEnd) {
+                    return false;
+                }
+            }
+        }
+        else {
+
+            for (int i = guessedPlacementInArray; i < ranges.size(); i++) {
+                StringIndexRange range = ranges.get(i);
+                if (range.getEnd() < index) {
+                    reachedLargerThanEnd = true;
+                }
+                if (range.getStart() > index) {
+                    reachedSmallerThanStart = true;
+                }
+
+                if (range.inRange(index)) {
+                    return true;
+                }
+
+                if (reachedSmallerThanStart) {
+                    return false;
+                }
             }
         }
         return false;
@@ -201,7 +256,8 @@ public class JSONParser {
         int checkPos = startPos;
         int nextClosed = -1;
 
-        ArrayList<StringIndexRange> stringRanges = findStrings(json);
+        ArrayList<StringIndexRange> stringRangesArr = findStrings(json);
+        //StringIndexRangeMapper stringRanges = new StringIndexRangeMapper(stringRangesArr);
 
         while(true)
         {
@@ -221,7 +277,8 @@ public class JSONParser {
 
             //Avoid counting -1 on nextOpen, given that -1 is the indicator for notFound
             boolean isNextOpen = ((nextOpen < 0 ? Integer.MAX_VALUE : nextOpen) < nextClosed);
-            if(!inString((isNextOpen ? nextOpen : nextClosed),stringRanges))
+            //if(!stringRanges.inRange(isNextOpen ? nextOpen : nextClosed))
+            if(!inString((isNextOpen ? nextOpen : nextClosed),stringRangesArr))
             {
                 if (isNextOpen) {
                     openBefore++;

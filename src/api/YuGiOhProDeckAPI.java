@@ -2,7 +2,9 @@ package api;
 
 import DeckBuilder.DTO.Card;
 import DeckBuilder.exceptions.InvalidJSONException;
+import api.json.JSONArray;
 import api.json.JSONData;
+import api.json.JSONDataEntry;
 import api.json.JSONParser;
 
 import java.io.IOException;
@@ -44,15 +46,26 @@ public class YuGiOhProDeckAPI extends Api implements CardDataAPI
 
     private ArrayList<Card> parseCardJson(String jsonData)
     {
-        //TODO
+        System.out.println("JSON data downloaded from API - Starting parse... - YGOProDeck has over 22MB of Raw JSON, and Anton has not optimized his code\nThis will take a long while... Have a cup of coffee or something...");
         try {
+            long timerStart = System.currentTimeMillis();
             JSONData data = JSONParser.parseJson(jsonData);
+            long timerEnd = System.currentTimeMillis();
+            System.out.println("JSON Parsed!! - Took: " + (timerEnd-timerStart)/1000 + " Seconds");
+            JSONDataEntry<JSONArray> arrayDataEntry = ((JSONDataEntry<JSONArray>)data.getAt("data"));
+            System.out.println("Processing Data array of: " + arrayDataEntry.getData().size() + " entries... This may take a while...");
+            for(int i = 0; i < arrayDataEntry.getData().size(); i++)
+            {
+                JSONDataEntry entry = arrayDataEntry.getData().get(i);
+            }
+
         }
         catch (InvalidJSONException e)
         {
             e.printStackTrace();
             throw new RuntimeException("Failed to parse data from YGOProDeck API - Invalid JSON.. ex: " + e.getMessage());
         }
+
         return null;
     }
 }
