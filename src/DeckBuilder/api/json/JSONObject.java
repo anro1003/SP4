@@ -11,6 +11,15 @@ public class JSONObject {
         this.jsonMap = new HashMap<>(parsedData);
     }
 
+    public Object getAtReplaceNullWithEmptyString(String key)
+    {
+        if(!jsonMap.containsKey(key))
+        {
+            return "";
+        }
+        return jsonMap.get(key);
+    }
+
     public Object getAt(String key)
     {
         if(!jsonMap.containsKey(key))

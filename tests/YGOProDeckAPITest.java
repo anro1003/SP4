@@ -1,4 +1,8 @@
+import DeckBuilder.DTO.Card;
+import DeckBuilder.DTO.YuGiOhCard;
 import DeckBuilder.api.YuGiOhProDeckAPI;
+
+import java.util.ArrayList;
 
 public class YGOProDeckAPITest {
     private YuGiOhProDeckAPI api;
@@ -8,7 +12,12 @@ public class YGOProDeckAPITest {
     }
     public void sanityTest()
     {
-        api.getAllCards();
+        ArrayList<Card> cards = api.getAllCards();
+        System.out.println(cards);
+        for(int i = 0; i < cards.size(); i++)
+        {
+            System.out.println((YuGiOhCard)cards.get(i));
+        }
     }
 
 }

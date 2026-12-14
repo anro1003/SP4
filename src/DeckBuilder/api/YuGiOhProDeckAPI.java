@@ -59,27 +59,33 @@ public class YuGiOhProDeckAPI extends Api implements CardDataAPI
                 YGOProAPICard card = new YGOProAPICard();
                 JSONDataEntry entry = arrayDataEntry.getData().get(i);
                 JSONObject obj = ((JSONObject)entry.getData());
-                card.archeType = obj.getAt("arche_type").toString();
-                card.atk = Integer.parseInt(obj.getAt("atk").toString());
-                card.attribute = obj.getAt("attribute").toString();
-                card.def = Integer.parseInt(obj.getAt("atk").toString());
-                card.frameType = obj.getAt("frameType").toString();
-                card.desc = obj.getAt("desc").toString();
-                card.humanReadableCardType = obj.getAt("humanReadableCardType").toString();
-                card.url = obj.getAt("ygoprodeck_url").toString();
-                card.type = obj.getAt("type").toString();
-                card.typeLine = obj.getAt("typeline").toString();
-                card.level = Integer.parseInt(obj.getAt("desc").toString());
-                card.name = obj.getAt("name").toString();
+                card.archeType = obj.getAtReplaceNullWithEmptyString("arche_type").toString();
+                card.atk = Integer.parseInt(obj.getAtReplaceNullWithEmptyString("atk").toString());
+                card.attribute = obj.getAtReplaceNullWithEmptyString("attribute").toString();
+                card.def = Integer.parseInt(obj.getAtReplaceNullWithEmptyString("atk").toString());
+                card.frameType = obj.getAtReplaceNullWithEmptyString("frameType").toString();
+                card.desc = obj.getAtReplaceNullWithEmptyString("desc").toString();
+                card.humanReadableCardType = obj.getAtReplaceNullWithEmptyString("humanReadableCardType").toString();
+                card.url = obj.getAtReplaceNullWithEmptyString("ygoprodeck_url").toString();
+                card.type = obj.getAtReplaceNullWithEmptyString("type").toString();
+                card.typeLine = obj.getAtReplaceNullWithEmptyString("typeline").toString();
+                card.level = Integer.parseInt(obj.getAtReplaceNullWithEmptyString("desc").toString());
+                card.name = obj.getAtReplaceNullWithEmptyString("name").toString();
 
                 card.imageUrls = new ArrayList<>();
 
-                JSONDataEntry<JSONArray> cardImageUrlObj = (JSONDataEntry<JSONArray>)obj.getAt("card_images");
-                JSONArray cardImages = cardImageUrlObj.getData();
+                try {
 
-                for(int z = 0; z < cardImages.size(); z++)
+                    JSONDataEntry<JSONArray> cardImageUrlObj = (JSONDataEntry<JSONArray>) obj.getAtReplaceNullWithEmptyString("card_images");
+                    JSONArray cardImages = cardImageUrlObj.getData();
+
+                    for (int z = 0; z < cardImages.size(); z++) {
+                        card.imageUrls.add(((JSONObject) cardImages.get(z).getData()).getAtReplaceNullWithEmptyString("image_url").toString());
+                    }
+                }
+                catch(Exception e)
                 {
-                    card.imageUrls.add(((JSONObject) cardImages.get(z).getData()).getAt("image_url").toString());
+                    System.err.println("Failed to fetch images for card: " + card.name + " attempting to ignore");
                 }
             }
 
