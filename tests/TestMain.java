@@ -3,6 +3,8 @@ public class TestMain {
     {
         YGOProDeckAPITest ygoTest = new YGOProDeckAPITest();
         JSONParserTest parserTest = new JSONParserTest();
+        UserTest userTest = new UserTest();
+        userTest.doAllTests();
         parserTest.parseTestData();
         ygoTest.sanityTest();
     }
