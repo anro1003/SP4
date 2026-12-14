@@ -1,4 +1,4 @@
-package api.json;
+package DeckBuilder.api.json;
 
 import DeckBuilder.exceptions.InvalidJSONException;
 

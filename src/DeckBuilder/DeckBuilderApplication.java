@@ -2,14 +2,10 @@ package DeckBuilder;
 
 import DeckBuilder.Singletons.SceneManager;
 import DeckBuilder.Singletons.TCGDataBaseManager;
-import DeckBuilder.controllers.LogInController;
 import DeckBuilder.enums.CardType;
-import api.YuGiOhProDeckAPI;
+import DeckBuilder.api.YuGiOhProDeckAPI;
 import javafx.application.Application;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
-import javafx.fxml.FXMLLoader;
 
 import java.io.IOException;
 

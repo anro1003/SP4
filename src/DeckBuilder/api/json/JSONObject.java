@@ -1,14 +1,23 @@
-package api.json;
+package DeckBuilder.api.json;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public class JSONData {
+public class JSONObject {
     private Map<String, JSONDataEntry> jsonMap;
 
-    public JSONData(Map<String,JSONDataEntry> parsedData)
+    public JSONObject(Map<String,JSONDataEntry> parsedData)
     {
         this.jsonMap = new HashMap<>(parsedData);
+    }
+
+    public Object getAtReplaceNullWithEmptyString(String key)
+    {
+        if(!jsonMap.containsKey(key))
+        {
+            return "";
+        }
+        return jsonMap.get(key);
     }
 
     public Object getAt(String key)

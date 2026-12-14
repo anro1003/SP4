@@ -1,4 +1,4 @@
-package api;
+package DeckBuilder.api;
 
 import java.net.http.HttpResponse;
 

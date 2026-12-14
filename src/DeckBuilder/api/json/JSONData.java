@@ -1,12 +1,12 @@
-package api.json;
+package DeckBuilder.api.json;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public class JSONObject {
+public class JSONData {
     private Map<String, JSONDataEntry> jsonMap;
 
-    public JSONObject(Map<String,JSONDataEntry> parsedData)
+    public JSONData(Map<String,JSONDataEntry> parsedData)
     {
         this.jsonMap = new HashMap<>(parsedData);
     }

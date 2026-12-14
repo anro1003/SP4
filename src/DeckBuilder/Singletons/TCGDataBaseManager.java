@@ -4,9 +4,9 @@ import DeckBuilder.DTO.Card;
 import DeckBuilder.DTO.TournamentData;
 import DeckBuilder.enums.CardType;
 import DeckBuilder.exceptions.NoSuchRegisteredAPIException;
-import api.Api;
-import api.CardDataAPI;
-import api.TournamentDataAPI;
+import DeckBuilder.api.Api;
+import DeckBuilder.api.CardDataAPI;
+import DeckBuilder.api.TournamentDataAPI;
 
 import java.util.ArrayList;
 import java.util.HashMap;

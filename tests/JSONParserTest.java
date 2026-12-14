@@ -1,5 +1,5 @@
+import DeckBuilder.api.json.*;
 import DeckBuilder.exceptions.InvalidJSONException;
-import api.json.*;
 
 public class JSONParserTest {
     private final String testJsonData = "{" +
@@ -23,7 +23,7 @@ public class JSONParserTest {
             assert jdata.getAt("name").equals("Ben");
             assert ((JSONDataEntry<JSONArray>)jdata.getAt("arr")).getData().size() == 2;
             JSONDataEntry<JSONObject> arrObj1 = ((JSONDataEntry<JSONArray>)jdata.getAt("arr")).getData().get(0);
-            assert ((JSONArray)arrObj1.getData().getAt("properties")).size() == 2;
+            assert ((JSONArray)arrObj1.getData().getAtReplaceNullWithEmptyString("properties")).size() == 2;
             System.out.println("JSON parse test succeeded");
         }
         catch (InvalidJSONException e)
