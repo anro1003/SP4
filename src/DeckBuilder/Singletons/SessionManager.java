@@ -1,6 +1,7 @@
 package DeckBuilder.Singletons;
 
 import DeckBuilder.DTO.User;
+import DeckBuilder.Helpers.UserSystemHelper;
 
 public class SessionManager {
 
@@ -12,9 +13,29 @@ public class SessionManager {
 
     }
 
-    public void setLoggedinUser(User user)
+    public boolean registerUser(String username, String password)
     {
-        this.loggedInUser = user;
+        if(UserSystemHelper.checkIllegalCharacters(username))
+        {
+            return false;
+        }
+        if(UserSystemHelper.hasUser(username))
+        {
+            return false;
+        }
+        UserSystemHelper.registerUserToDisk(username,password);
+        return true;
+    }
+
+    public boolean logIn(String username, String password)
+    {
+        User user = new User(username);
+        if(UserSystemHelper.validateUser(username,password))
+        {
+            loggedInUser = user;
+            return true;
+        }
+        return false;
     }
 
     public User getUser()

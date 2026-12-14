@@ -16,9 +16,7 @@ public class LogInModel {
         if (username.equals("test") && password.equals("1234")) {
 
             User user = new User(username);
-            SessionManager.singleton.setLoggedinUser(user);
-
-            return true;
+            return SessionManager.singleton.logIn(username,password);
         }
 
         return false;
