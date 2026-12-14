@@ -8,6 +8,7 @@ import DeckBuilder.api.models.YGOProAPICard;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Optional;
 
 public class YuGiOhProDeckAPI extends Api implements CardDataAPI
 {
@@ -59,34 +60,37 @@ public class YuGiOhProDeckAPI extends Api implements CardDataAPI
                 YGOProAPICard card = new YGOProAPICard();
                 JSONDataEntry entry = arrayDataEntry.getData().get(i);
                 JSONObject obj = ((JSONObject)entry.getData());
-                card.archeType = obj.getAtReplaceNullWithEmptyString("arche_type").toString();
-                card.atk = Integer.parseInt(obj.getAtReplaceNullWithEmptyString("atk").toString());
-                card.attribute = obj.getAtReplaceNullWithEmptyString("attribute").toString();
-                card.def = Integer.parseInt(obj.getAtReplaceNullWithEmptyString("atk").toString());
-                card.frameType = obj.getAtReplaceNullWithEmptyString("frameType").toString();
-                card.desc = obj.getAtReplaceNullWithEmptyString("desc").toString();
-                card.humanReadableCardType = obj.getAtReplaceNullWithEmptyString("humanReadableCardType").toString();
-                card.url = obj.getAtReplaceNullWithEmptyString("ygoprodeck_url").toString();
-                card.type = obj.getAtReplaceNullWithEmptyString("type").toString();
-                card.typeLine = obj.getAtReplaceNullWithEmptyString("typeline").toString();
-                card.level = Integer.parseInt(obj.getAtReplaceNullWithEmptyString("desc").toString());
-                card.name = obj.getAtReplaceNullWithEmptyString("name").toString();
+                card.archeType = obj.getAt("arche_type") == null ? null : obj.getAt("arche_type").getString();
+                card.atk = obj.getAt("atk") == null ? -1 : obj.getAt("atk").getInt();
+                card.attribute = obj.getAt("attribute") == null ? null : obj.getAt("attribute").getString();
+                card.def = obj.getAt("def") == null ? -1 : obj.getAt("def").getInt();
+                card.frameType = obj.getAt("frameType") == null ? null : obj.getAt("frameType").getString();
+                card.desc = obj.getAt("desc") == null ? null : obj.getAt("desc").getString();
+                card.humanReadableCardType = obj.getAt("humanReadableCardType") == null ? null : obj.getAt("humanReadableCardType").getString();
+                card.url = obj.getAt("ygoprodeck_url") == null ? null : obj.getAt("ygoprodeck_url").getString();
+                card.type = obj.getAt("type") == null ? null : obj.getAt("type").getString();
+                card.typeLine = obj.getAt("typeline") == null ? null : obj.getAt("typeline").getArrayOfStringsOrStringAsString();
+                card.level = obj.getAt("level") == null ? -1 : obj.getAt("level").getInt();
+                card.name = obj.getAt("name") == null ? null : obj.getAt("name").getString();
+                card.race = obj.getAt("race") == null ? null : obj.getAt("race").getString();
 
                 card.imageUrls = new ArrayList<>();
 
                 try {
+                    JSONDataEntry<JSONArray> cardImageUrlObj = (JSONDataEntry<JSONArray>) obj.getAt("card_images");
+                    if(cardImageUrlObj != null) {
+                        JSONArray cardImages = cardImageUrlObj.getData();
 
-                    JSONDataEntry<JSONArray> cardImageUrlObj = (JSONDataEntry<JSONArray>) obj.getAtReplaceNullWithEmptyString("card_images");
-                    JSONArray cardImages = cardImageUrlObj.getData();
-
-                    for (int z = 0; z < cardImages.size(); z++) {
-                        card.imageUrls.add(((JSONObject) cardImages.get(z).getData()).getAtReplaceNullWithEmptyString("image_url").toString());
+                        for (int z = 0; z < cardImages.size(); z++) {
+                            card.imageUrls.add(((JSONObject) cardImages.get(z).getData()).getAt("image_url").getString());
+                        }
                     }
                 }
                 catch(Exception e)
                 {
                     System.err.println("Failed to fetch images for card: " + card.name + " attempting to ignore");
                 }
+                cards.add(card);
             }
 
             return transformToNonApiVersion(cards);
