@@ -1,7 +1,10 @@
 package DeckBuilder;
 
 import DeckBuilder.Singletons.SceneManager;
+import DeckBuilder.Singletons.TCGDataBaseManager;
 import DeckBuilder.controllers.LogInController;
+import DeckBuilder.enums.CardType;
+import api.YuGiOhProDeckAPI;
 import javafx.application.Application;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -21,10 +24,12 @@ public class DeckBuilderApplication extends Application {
         DeckBuilderApplication.g_primaryStage = primaryStage;
         primaryStage.setTitle("Deckbuilder");
         primaryStage.show();
+        TCGDataBaseManager.singleton.RegisterAPI(CardType.YUGIOH, new YuGiOhProDeckAPI());
         SceneManager.singleton.changeScene("LogInView");
     }
 
-    public static Stage getApplicationStage(){
+    public static Stage getApplicationStage()
+    {
         return DeckBuilderApplication.g_primaryStage;
     }
 
