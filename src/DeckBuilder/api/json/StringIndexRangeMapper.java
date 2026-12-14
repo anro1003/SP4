@@ -1,4 +1,4 @@
-package api.json;
+package DeckBuilder.api.json;
 
 import java.util.ArrayList;
 import java.util.HashMap;
