@@ -1,4 +1,4 @@
-package api.json;
+package DeckBuilder.api.json;
 
 public class StringIndexRange {
     private int start;

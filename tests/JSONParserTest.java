@@ -1,5 +1,5 @@
+import DeckBuilder.api.json.*;
 import DeckBuilder.exceptions.InvalidJSONException;
-import api.json.*;
 
 public class JSONParserTest {
     private final String testJsonData = "{" +

@@ -1,4 +1,4 @@
-import api.YuGiOhProDeckAPI;
+import DeckBuilder.api.YuGiOhProDeckAPI;
 
 public class YGOProDeckAPITest {
     private YuGiOhProDeckAPI api;
