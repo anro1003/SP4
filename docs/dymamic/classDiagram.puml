@@ -154,7 +154,7 @@ Deck o-- Card : 1..*
 User o-- Deck : 1..*
 'LoginView o-- LogInController : 1..1
 'DeckEditorView o-- DeckEditorController : 1..1
-'MyDecksView o-- MyDecksController : 1..1
+'MyDecksView o-- DeckBuilder.controllers.MyDecksController : 1..1
 'DeckStatisticsView o-- DeckStatisticsController : 1..1
 'DeckView o-- DeckController : 1..1
 'CardDBView o-- CardDBController : 1..1
