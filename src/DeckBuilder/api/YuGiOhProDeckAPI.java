@@ -12,11 +12,15 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Optional;
 
-public class YuGiOhProDeckAPI extends Api implements CardDataAPI
+public class YuGiOhProDeckAPI extends Api implements CardDataAPI,WarmCachable
 {
     private static final String apiBase = "https://db.ygoprodeck.com/api";
     private static final String apiVersion = "v7";
     private static final String cacheFile = "ygoCache.json";
+    private Thread fullLoadTask = null;
+    private Thread warmUpTask = null;
+    private long warmCacheLoadTime = -1;
+    private ArrayList<Card> warmCache = new ArrayList<>();
     // anro1003 says: I found the API documentation at: https://ygoprodeck.com/api-guide/
     public YuGiOhProDeckAPI()
     {
@@ -30,15 +34,76 @@ public class YuGiOhProDeckAPI extends Api implements CardDataAPI
     {
         if(FileIO.fileExists(cacheFile))
         {
+            if(!warmCache.isEmpty())
+            {
+                System.out.println("Cache is warm! - returning warm cache, and reloading cache in the background!");
+                warmUpCache(false);
+                return new ArrayList<>(warmCache);
+            }
             System.out.println("Found YGOProDeckAPI Cache! - returning cached cards and starting background refresh task!");
+            ArrayList<Card> cachedCards = getCachedCards();
+            warmCache = new ArrayList<>(cachedCards);
+            warmCacheLoadTime = System.currentTimeMillis();
             startCacheRefreshTask();
-            return getCachedCards();
+            return cachedCards;
         }
         System.out.println("No YGOProDeckAPI data cached - YGOProDeck has over 22MB of Raw JSON, and Anton has not optimized his code\nThis will take a long while... Have a cup of coffee or something...");
         ArrayList<Card> cards = parseCardJson(getAllCardsJson());
         generateCache(cards);
         return cards;
 
+    }
+
+    private void loadCache()
+    {
+        warmCache = getCachedCards();
+        warmCacheLoadTime = System.currentTimeMillis();
+    }
+
+    @Override
+    public void warmUpCache(boolean forced)
+    {
+        if(warmUpTask != null)
+        {
+            System.out.println("Warm up task already running! - Not starting another!");
+            return;
+        }
+        if(!FileIO.fileExists(cacheFile))
+        {
+            startCacheRefreshTask();
+            return;
+        }
+        if(warmCacheLoadTime == -1)
+        {
+            forced = true;
+        }
+        long timeNow = System.currentTimeMillis();
+        if(forced || timeNow-warmCacheLoadTime > 1000*120)
+        {
+            System.out.println("YGOProDeckAPI - Force warming up new cache!");
+            Task<Void> task = new Task<>() {
+                @Override
+                protected Void call() {
+                    loadCache();
+                    return null;
+                }
+            };
+
+            task.setOnSucceeded(event -> {
+                System.out.println("Cache has been warmed up!");
+                warmUpTask = null;
+            });
+
+            task.setOnFailed(event -> {
+                task.getException().printStackTrace();
+                warmUpTask = null;
+            });
+
+            Thread thread = new Thread(task);
+            thread.setDaemon(true);
+            thread.start();
+            warmUpTask = thread;
+        }
     }
 
     private String getAllCardsJson()
@@ -182,29 +247,42 @@ public class YuGiOhProDeckAPI extends Api implements CardDataAPI
     }
     public void startCacheRefreshTask()
     {
+        if(fullLoadTask != null)
+        {
+            System.out.println("Full reload already running! - Not starting another!");
+            return;
+        }
         System.out.println("YGOProDeckAPI - Processing the full data in the background - This may take a long while!");
         Task<Void> task = new Task<>() {
             @Override
             protected Void call() {
                 cacheCards();
+                warmUpCache(true);
                 return null;
             }
         };
 
         task.setOnSucceeded(event -> {
             System.out.println("Background YGOProDeckAPI data update complete!");
+            fullLoadTask = null;
         });
 
         task.setOnFailed(event -> {
             task.getException().printStackTrace();
+            fullLoadTask = null;
         });
 
         Thread thread = new Thread(task);
         thread.setDaemon(true);
         thread.start();
+        fullLoadTask = thread;
     }
     public void generateCache(ArrayList<Card> ygoCards)
     {
+        if(warmCache.isEmpty())
+        {
+            warmCache = new ArrayList<>(ygoCards);
+        }
         String cacheJson = JSONEncoder.toJson(ygoCards.toArray());
         try {
             FileIO.writeData("ygoCache.json", cacheJson,false);
