@@ -6,12 +6,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-public class AntonsQuickJSONV2 {
+public class QuickJson {
 
     //The idea is to do the findStrings approach again, but this time, never ever ever ever redo it - Just do it once for a whole string
     private String originalJsonString;
     private ArrayList<StringIndexRange> jsonStringIndecies;
-    public AntonsQuickJSONV2(String json)
+    public QuickJson(String json)
     {
         this.originalJsonString = json;
     }
@@ -24,7 +24,7 @@ public class AntonsQuickJSONV2 {
         }
         System.out.println("Loading JSON strings.... Hold on!");
         long timeNow = System.currentTimeMillis();
-        this.jsonStringIndecies = JSONParser.findStrings(this.originalJsonString);
+        this.jsonStringIndecies = findStrings(this.originalJsonString);
         long timeEnd = System.currentTimeMillis();
         System.out.println("String loading took: " + (timeEnd-timeNow) + " Milliseconds");
         return new JSONData(parseLayer(false));
@@ -75,7 +75,7 @@ public class AntonsQuickJSONV2 {
                     //God...
                     int arrayEnd = performDeepBracketSearch(valueStart, endPos,'[', ']');
 
-                    map.put(key, new JSONDataEntry<JSONArray_V2>(key, new JSONArray_V2(this.parseLayer(valueStart, arrayEnd+1,true))));
+                    map.put(key, new JSONDataEntry<JSONArray>(key, new JSONArray(this.parseLayer(valueStart, arrayEnd+1,true))));
                     pos = arrayEnd + 1;
                     break;
                 case '"': //String
@@ -249,6 +249,51 @@ public class AntonsQuickJSONV2 {
         }
         return false;
     }
+
+    public static ArrayList<StringIndexRange> findStrings(String json)
+    {
+        //THIS IS THE ABSOLUTELY WORST WAY TO DO THIS - RUNNING THIS FUNCTION SLOWS THE CODE TO A CRAWL
+        //A smart person would "eat"/"consume" the json string from start to finish and thereby eliminate this nonsense....
+        //But I took a layer-by-layer approch, which was the worst decision made in this whole project, but I don't have time to fix that now...
+        //But it's a big TO-FIX for version 2..... - Now fixed :) (Still slow, just only run once :D)
+        ArrayList<StringIndexRange> ranges = new ArrayList<>();
+
+        int pos = json.indexOf('"');
+
+        while(true)
+        {
+            int posNext = json.indexOf('"',pos+1);
+            if(posNext == -1)
+            {
+                return ranges;
+            }
+            if(posNext > 0)
+            {
+                while(json.charAt(posNext-1) == '\\')
+                {
+                    posNext = json.indexOf('"',posNext+1);
+                }
+            }
+
+            ranges.add(new StringIndexRange(pos,posNext));
+            pos = posNext+1;
+            pos = json.indexOf('"',pos);
+            if(pos == -1)
+            {
+                return ranges;
+            }
+            if(pos > 0)
+            {
+                while(json.charAt(posNext-1) == '\\')
+                {
+                    pos = json.indexOf('"',pos+1);
+                }
+            }
+
+        }
+
+    }
+
     private static int min3OnlyPositiveNumbers(int a, int b, int c)
     {
 

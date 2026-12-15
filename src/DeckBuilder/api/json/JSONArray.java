@@ -1,8 +1,7 @@
 package DeckBuilder.api.json;
 
-import DeckBuilder.exceptions.InvalidJSONException;
-
 import java.util.ArrayList;
+import java.util.Map;
 
 public class JSONArray {
 
@@ -12,10 +11,9 @@ public class JSONArray {
     {
 
     }
-
-    public JSONArray(String jsonData) throws InvalidJSONException
+    public JSONArray(Map<String,JSONDataEntry> data)
     {
-        dataArray.addAll(JSONParser.parseLayer(jsonData,true).values());
+        dataArray.addAll(data.values());
     }
     public JSONDataEntry get(int index)
     {
@@ -25,4 +23,5 @@ public class JSONArray {
     {
         return dataArray.size();
     }
+
 }
