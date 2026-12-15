@@ -32,7 +32,6 @@ public class MyDecksController extends Controller {
     }
 
     private MyDecksModel model;
-    private Deck selectedDeck;
 
     @FXML
     private StackPane deckPopupOverlay;
@@ -73,7 +72,7 @@ public class MyDecksController extends Controller {
     }
 
     private void openDeckPopup(Deck deck) {
-        selectedDeck = deck;
+        model.setSelectedDeck(deck);
 
         updateDeckInfo(deck);
         displayCards(deck);
@@ -229,13 +228,13 @@ public class MyDecksController extends Controller {
     }
     @FXML
     private void deleteDeck() {
-        if (selectedDeck == null) {
+        if (model.getSelectedDeck() == null) {
             return;
         }
 
-        model.removeDeck(selectedDeck);
+        model.removeDeck(model.getSelectedDeck());
 
-        selectedDeck = null;
+        model.setSelectedDeck(null);
 
         closeDeckPopup();
         displayAllDecks();
@@ -251,14 +250,14 @@ public class MyDecksController extends Controller {
 
     @FXML
     private void editDeck() {
-        if (selectedDeck == null) {
+        if (model.getSelectedDeck() == null) {
             return;
         }
 
         DeckEditorController controller =
                 (DeckEditorController) SceneManager.singleton.changeScene("DeckEditorView");
 
-        controller.setDeck(selectedDeck);
+        controller.setDeck(model.getSelectedDeck());
     }
 
     private Map<String, String> getCardAttributes(Card card) {

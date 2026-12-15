@@ -7,6 +7,7 @@ import java.util.List;
 public class MyDecksModel {
 
     private List<Deck> decks;
+    private Deck selectedDeck;
 
     public MyDecksModel() {
         this.decks = new ArrayList<>();
@@ -31,5 +32,12 @@ public class MyDecksModel {
     public boolean removeDeck(Deck deck) {
         return decks.remove(deck);
     }
+    public Deck getSelectedDeck()
+    {
+        return selectedDeck;
+    }
 
+    public void setSelectedDeck(Deck selectedDeck) {
+        this.selectedDeck = selectedDeck;
+    }
 }

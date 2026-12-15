@@ -15,4 +15,8 @@ public class LogInModel {
     public boolean logIn(String username, String password) {
         return SessionManager.singleton.logIn(username, password);
     }
+    public boolean registerUser(String username, String password)
+    {
+        return SessionManager.singleton.registerUser(username, password);
+    }
 }
