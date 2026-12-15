@@ -4,6 +4,7 @@ import DeckBuilder.Singletons.TCGDataBaseManager;
 
 import DeckBuilder.DTO.Card;
 import DeckBuilder.DTO.TournamentData;
+import DeckBuilder.api.WarmCachable;
 import DeckBuilder.enums.CardType;
 import DeckBuilder.exceptions.NoSuchRegisteredAPIException;
 import DeckBuilder.api.Api;
@@ -33,6 +34,10 @@ public class TCGDataBaseManager {
         }
         registeredApis.put(type,new ArrayList<Api>());
         registeredApis.get(type).add(api);
+        if(api instanceof WarmCachable)
+        {
+            ((WarmCachable)api).warmUpCache(true);
+        }
     }
 
     public ArrayList<Card> getCards(CardType type)
