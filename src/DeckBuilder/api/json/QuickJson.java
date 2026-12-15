@@ -6,12 +6,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-public class AntonsQuickJSONV2 {
+public class QuickJson {
 
     //The idea is to do the findStrings approach again, but this time, never ever ever ever redo it - Just do it once for a whole string
     private String originalJsonString;
     private ArrayList<StringIndexRange> jsonStringIndecies;
-    public AntonsQuickJSONV2(String json)
+    public QuickJson(String json)
     {
         this.originalJsonString = json;
     }
@@ -75,7 +75,7 @@ public class AntonsQuickJSONV2 {
                     //God...
                     int arrayEnd = performDeepBracketSearch(valueStart, endPos,'[', ']');
 
-                    map.put(key, new JSONDataEntry<JSONArray_V2>(key, new JSONArray_V2(this.parseLayer(valueStart, arrayEnd+1,true))));
+                    map.put(key, new JSONDataEntry<JSONArray>(key, new JSONArray(this.parseLayer(valueStart, arrayEnd+1,true))));
                     pos = arrayEnd + 1;
                     break;
                 case '"': //String

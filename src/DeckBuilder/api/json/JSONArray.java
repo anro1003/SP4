@@ -1,19 +1,17 @@
 package DeckBuilder.api.json;
 
-import DeckBuilder.exceptions.InvalidJSONException;
-
 import java.util.ArrayList;
 import java.util.Map;
 
-public class JSONArray_V2 {
+public class JSONArray {
 
     private ArrayList<JSONDataEntry> dataArray = new ArrayList<>();
 
-    public JSONArray_V2()
+    public JSONArray()
     {
 
     }
-    public JSONArray_V2(Map<String,JSONDataEntry> data)
+    public JSONArray(Map<String,JSONDataEntry> data)
     {
         dataArray.addAll(data.values());
     }

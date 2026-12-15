@@ -10,7 +10,6 @@ import javafx.concurrent.Task;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Optional;
 
 public class YuGiOhProDeckAPI extends Api implements CardDataAPI,WarmCachable
 {
@@ -132,11 +131,11 @@ public class YuGiOhProDeckAPI extends Api implements CardDataAPI,WarmCachable
         try {
             ArrayList<YGOProAPICard> cards = new ArrayList<>();
             long timerStart = System.currentTimeMillis();
-            AntonsQuickJSONV2 parser = new AntonsQuickJSONV2(jsonData);
+            QuickJson parser = new QuickJson(jsonData);
             JSONData data = parser.parseJson("cards");
             long timerEnd = System.currentTimeMillis();
             System.out.println("JSON Parsed!! - Took: " + (timerEnd-timerStart) + " milliseconds");
-            JSONDataEntry<JSONArray_V2> arrayDataEntry = ((JSONDataEntry<JSONArray_V2>)data.getAt("data"));
+            JSONDataEntry<JSONArray> arrayDataEntry = ((JSONDataEntry<JSONArray>)data.getAt("data"));
             System.out.println("Processing Data array of: " + arrayDataEntry.getData().size() + " entries... This may take a while...");
             for(int i = 0; i < arrayDataEntry.getData().size(); i++)
             {
@@ -160,9 +159,9 @@ public class YuGiOhProDeckAPI extends Api implements CardDataAPI,WarmCachable
                 card.imageUrls = new ArrayList<>();
 
                 try {
-                    JSONDataEntry<JSONArray_V2> cardImageUrlObj = (JSONDataEntry<JSONArray_V2>) obj.getAt("card_images");
+                    JSONDataEntry<JSONArray> cardImageUrlObj = (JSONDataEntry<JSONArray>) obj.getAt("card_images");
                     if(cardImageUrlObj != null) {
-                        JSONArray_V2 cardImages = cardImageUrlObj.getData();
+                        JSONArray cardImages = cardImageUrlObj.getData();
 
                         for (int z = 0; z < cardImages.size(); z++) {
                             card.imageUrls.add(((JSONObject) cardImages.get(z).getData()).getAt("image_url").getString());
@@ -192,9 +191,9 @@ public class YuGiOhProDeckAPI extends Api implements CardDataAPI,WarmCachable
         ArrayList<Card> cachedCards = new ArrayList<>();
         try {
 
-            AntonsQuickJSONV2 parser = new AntonsQuickJSONV2(FileIO.readData(cacheFile));
+            QuickJson parser = new QuickJson(FileIO.readData(cacheFile));
             JSONData parsedCache = parser.parseJson("cards");
-            JSONDataEntry<JSONArray_V2> arrayDataEntry = ((JSONDataEntry<JSONArray_V2>) parsedCache.getAt("cards"));
+            JSONDataEntry<JSONArray> arrayDataEntry = ((JSONDataEntry<JSONArray>) parsedCache.getAt("cards"));
 
             for (int i = 0; i < arrayDataEntry.getData().size(); i++) {
 
@@ -202,9 +201,9 @@ public class YuGiOhProDeckAPI extends Api implements CardDataAPI,WarmCachable
                 JSONObject obj = ((JSONObject) entry.getData());
                 ArrayList<String> imgUrls = new ArrayList<>();
                 try {
-                    JSONDataEntry<JSONArray_V2> cardImageUrlObj = (JSONDataEntry<JSONArray_V2>) obj.getAt("imageUrls");
+                    JSONDataEntry<JSONArray> cardImageUrlObj = (JSONDataEntry<JSONArray>) obj.getAt("imageUrls");
                     if (cardImageUrlObj != null) {
-                        JSONArray_V2 cardImages = cardImageUrlObj.getData();
+                        JSONArray cardImages = cardImageUrlObj.getData();
 
                         for (int z = 0; z < cardImages.size(); z++) {
                             imgUrls.add(cardImages.get(z).getString());

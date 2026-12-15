@@ -18,12 +18,12 @@ public class JSONParserTest {
 
     public void antonJsonV2Test()
     {
-        AntonsQuickJSONV2 parser = new AntonsQuickJSONV2(testJsonData);
+        QuickJson parser = new QuickJson(testJsonData);
         try {
             System.out.println(parser.parseJson("data"));
             if(FileIO.fileExists("ygoCache.json"))
             {
-                parser = new AntonsQuickJSONV2(FileIO.readData("ygoCache.json"));
+                parser = new QuickJson(FileIO.readData("ygoCache.json"));
                 long timeNow = System.currentTimeMillis();
                 JSONData d = parser.parseJson("cards");
                 long timeEnd = System.currentTimeMillis();
@@ -55,7 +55,8 @@ public class JSONParserTest {
     public void parseData(String data)
     {
         try {
-            JSONData jdata = JSONParser.parseJson(data);
+            QuickJson qJson = new QuickJson(data);
+            JSONData jdata = qJson.parseJson(data);
             assert jdata.getAt("name").equals("Ben");
             assert ((JSONDataEntry<JSONArray>)jdata.getAt("arr")).getData().size() == 2;
             JSONDataEntry<JSONObject> arrObj1 = ((JSONDataEntry<JSONArray>)jdata.getAt("arr")).getData().get(0);
