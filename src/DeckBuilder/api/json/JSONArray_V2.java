@@ -13,11 +13,6 @@ public class JSONArray_V2 {
     {
 
     }
-
-    public JSONArray_V2(String jsonData) throws InvalidJSONException
-    {
-        dataArray.addAll(JSONParser.parseLayer(jsonData,true).values());
-    }
     public JSONArray_V2(Map<String,JSONDataEntry> data)
     {
         dataArray.addAll(data.values());
