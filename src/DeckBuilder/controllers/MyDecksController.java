@@ -17,6 +17,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.GridPane;
@@ -43,9 +44,6 @@ public class MyDecksController extends Controller {
     private Label cardCountLabel;
 
     @FXML
-    private StackPane cardInfoOverlay;
-
-    @FXML
     private ImageView largeCardImage;
 
     @FXML
@@ -61,12 +59,17 @@ public class MyDecksController extends Controller {
     private GridPane cardGrid;
 
     @FXML
+    private VBox cardPreviewPanel;
+
+    @FXML
+    private Region darkBackground;
+
+    @FXML
     public void initialize() {
         model = new MyDecksModel();
 
         deckPopupOverlay.setVisible(false);
-        cardInfoOverlay.setVisible(false);
-        cardInfoOverlay.setMouseTransparent(true);
+        cardPreviewPanel.setVisible(true);
 
         loadCardsInBackground();
     }
@@ -76,6 +79,8 @@ public class MyDecksController extends Controller {
 
         updateDeckInfo(deck);
         displayCards(deck);
+
+        darkBackground.setVisible(true);
         deckPopupOverlay.setVisible(true);
     }
 
@@ -110,8 +115,6 @@ public class MyDecksController extends Controller {
                     getCardAttributes(card)
             ));
 
-            cardButton.setOnMouseExited(event -> hideCardInfo());
-
             cardButton.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
 
             addCardToGrid(cardButton, i);
@@ -122,25 +125,22 @@ public class MyDecksController extends Controller {
     private void closeDeckPopup() {
 
         deckPopupOverlay.setVisible(false);
-        cardInfoOverlay.setVisible(false);
+        darkBackground.setVisible(false);
 
         clearDeckInfo();
         clearCardInfo();
     }
 
-    private void showCardInfo(
-            String cardName,
-            String imageUrl,
-            Map<String, String> attributes) {
-
+    private void showCardInfo(String cardName, String imageUrl, Map<String, String> attributes) {
         cardNameLabel.setText(cardName);
+
         if (imageUrl != null && !imageUrl.isBlank()) {
             largeCardImage.setImage(new Image(imageUrl, true));
         } else {
             largeCardImage.setImage(null);
         }
+
         displayCardAttributes(attributes);
-        cardInfoOverlay.setVisible(true);
     }
 
     private void displayCardAttributes(Map<String, String> attributes) {
@@ -156,7 +156,6 @@ public class MyDecksController extends Controller {
     }
 
     private void hideCardInfo() {
-        cardInfoOverlay.setVisible(false);
         clearCardInfo();
     }
 
