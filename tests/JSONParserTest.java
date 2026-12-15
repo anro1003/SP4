@@ -1,4 +1,5 @@
 import DeckBuilder.DTO.YuGiOhCard;
+import DeckBuilder.Helpers.FileIO;
 import DeckBuilder.api.json.*;
 import DeckBuilder.exceptions.InvalidJSONException;
 
@@ -13,6 +14,30 @@ public class JSONParserTest {
     public JSONParserTest()
     {
 
+    }
+
+    public void antonJsonV2Test()
+    {
+        AntonsQuickJSONV2 parser = new AntonsQuickJSONV2(testJsonData);
+        try {
+            System.out.println(parser.parseJson("data"));
+            if(FileIO.fileExists("ygoCache.json"))
+            {
+                parser = new AntonsQuickJSONV2(FileIO.readData("ygoCache.json"));
+                long timeNow = System.currentTimeMillis();
+                JSONData d = parser.parseJson("cards");
+                long timeEnd = System.currentTimeMillis();
+
+                System.out.println("Parsing cached data took: " + (timeEnd-timeNow)/1000 + " seconds");
+                System.out.println("Plz be fast TwT");
+
+            }
+        }
+        catch(Exception e)
+        {
+            System.err.println(e);
+            e.printStackTrace();
+        }
     }
 
     public void createJsonTest()

@@ -143,7 +143,7 @@ public class JSONParser {
         return Math.min(min, (c < 0 ? Integer.MAX_VALUE : c));
     }
 
-    private static ArrayList<StringIndexRange> findStrings(String json)
+    public static ArrayList<StringIndexRange> findStrings(String json)
     {
         //THIS IS THE ABSOLUTELY WORST WAY TO DO THIS - RUNNING THIS FUNCTION SLOWS THE CODE TO A CRAWL
         //A smart person would "eat"/"consume" the json string from start to finish and thereby eliminate this nonsense....
