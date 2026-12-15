@@ -108,7 +108,21 @@ public class YuGiOhProDeckAPI extends Api implements CardDataAPI
         ArrayList<Card> cards = new ArrayList<>();
         for(YGOProAPICard prodeckCard : ygoProdeckApiCards)
         {
-            cards.add(new YuGiOhCard(prodeckCard.name,prodeckCard.desc,prodeckCard.atk,prodeckCard.def));
+            cards.add(new YuGiOhCard(
+                    prodeckCard.name,
+                    prodeckCard.desc,
+                    prodeckCard.atk,
+                    prodeckCard.def,
+                    prodeckCard.imageUrls,
+                    prodeckCard.level,
+                    prodeckCard.race,
+                    prodeckCard.attribute,
+                    prodeckCard.type,
+                    prodeckCard.frameType,
+                    prodeckCard.humanReadableCardType,
+                    prodeckCard.archeType,
+                    prodeckCard.typeLine,
+                    prodeckCard.url));
         }
         return cards;
     }

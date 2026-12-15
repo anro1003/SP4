@@ -12,13 +12,7 @@ public class LogInModel {
     public LogInModel(LogInController loginController){
         this.logInController = loginController;
     }
-    public boolean logIn(String username, String password){
-        if (username.equals("test") && password.equals("1234")) {
-
-            User user = new User(username);
-            return SessionManager.singleton.logIn(username,password);
-        }
-
-        return false;
+    public boolean logIn(String username, String password) {
+        return SessionManager.singleton.logIn(username, password);
     }
 }

@@ -1,12 +1,16 @@
 package DeckBuilder.controllers;
 
+import DeckBuilder.controllers.Controller;
 import DeckBuilder.Singletons.SceneManager;
 import DeckBuilder.Singletons.SessionManager;
 import DeckBuilder.models.GameModel;
 import javafx.fxml.FXML;
 
 
-public class GameController {
+public class GameController extends Controller {
+    public GameController() {
+        super("/ui/GameView.fxml");
+    }
 
     private GameModel model = new GameModel();
 

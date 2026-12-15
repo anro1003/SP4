@@ -1,6 +1,7 @@
 package DeckBuilder;
 
 import DeckBuilder.Singletons.SceneManager;
+import DeckBuilder.Singletons.SessionManager;
 import DeckBuilder.Singletons.TCGDataBaseManager;
 import DeckBuilder.enums.CardType;
 import DeckBuilder.api.YuGiOhProDeckAPI;

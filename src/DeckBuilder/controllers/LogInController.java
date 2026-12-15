@@ -1,5 +1,6 @@
 package DeckBuilder.controllers;
 
+import DeckBuilder.controllers.Controller;
 import DeckBuilder.Singletons.SceneManager;
 import DeckBuilder.Singletons.SessionManager;
 import DeckBuilder.models.LogInModel;
@@ -8,7 +9,11 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
 
-public class LogInController {
+public class LogInController extends Controller {
+    public LogInController() {
+        super("/ui/LogInView.fxml");
+    }
+
     @FXML
     private TextField visiblePasswordTextField;
     @FXML

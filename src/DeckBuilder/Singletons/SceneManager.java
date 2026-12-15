@@ -20,14 +20,16 @@ public class SceneManager {
 
     }
 
-    public void changeScene(String fxmlName) throws UINotFoundException
-    {
+    public Controller changeScene(String fxmlName) throws UINotFoundException {
         try {
-            Parent root = FXMLLoader.load(getClass().getResource(SceneManager.fxmlDir + fxmlName + ".fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(SceneManager.fxmlDir + fxmlName + ".fxml"));
+            Parent root = loader.load();
+            Controller controller = loader.getController();
+
             DeckBuilderApplication.getApplicationStage().setScene(new Scene(root));
-        }
-        catch (IOException e)
-        {
+
+            return controller;
+        } catch (IOException e) {
             throw new UINotFoundException("Failed to load: " + SceneManager.fxmlDir + fxmlName + ".fxml");
         }
     }

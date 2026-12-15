@@ -33,7 +33,7 @@ public class UserSystemHelper {
 
     }
 
-    public static boolean validateUser(String username, String password)
+    /*public static boolean validateUser(String username, String password)
     {
         UserDTO dto = getUserFromDisk(username);
         if(dto == null)
@@ -42,6 +42,25 @@ public class UserSystemHelper {
         }
         return checkHash(password,dto);
 
+    }*/
+
+    public static boolean validateUser(String username, String password)
+    {
+        UserDTO dto = getUserFromDisk(username);
+
+        System.out.println("Username entered: " + username);
+        System.out.println("User found: " + (dto != null));
+
+        if(dto == null)
+        {
+            return false;
+        }
+
+        boolean result = checkHash(password, dto);
+
+        System.out.println("Password correct: " + result);
+
+        return result;
     }
 
     private static boolean checkHash(String password, UserDTO dto)
