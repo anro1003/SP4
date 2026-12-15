@@ -5,6 +5,7 @@ public class TestMain {
         JSONParserTest parserTest = new JSONParserTest();
         UserTest userTest = new UserTest();
         userTest.doAllTests();
+        parserTest.createJsonTest();
         parserTest.parseTestData();
         ygoTest.sanityTest();
     }

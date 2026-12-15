@@ -2,9 +2,11 @@ package DeckBuilder.api;
 
 import DeckBuilder.DTO.Card;
 import DeckBuilder.DTO.YuGiOhCard;
+import DeckBuilder.Helpers.FileIO;
 import DeckBuilder.api.json.*;
 import DeckBuilder.exceptions.InvalidJSONException;
 import DeckBuilder.api.models.YGOProAPICard;
+import javafx.concurrent.Task;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -14,6 +16,7 @@ public class YuGiOhProDeckAPI extends Api implements CardDataAPI
 {
     private static final String apiBase = "https://db.ygoprodeck.com/api";
     private static final String apiVersion = "v7";
+    private static final String cacheFile = "ygoCache.json";
     // anro1003 says: I found the API documentation at: https://ygoprodeck.com/api-guide/
     public YuGiOhProDeckAPI()
     {
@@ -25,6 +28,21 @@ public class YuGiOhProDeckAPI extends Api implements CardDataAPI
     @Override
     public ArrayList<Card> getAllCards()
     {
+        if(FileIO.fileExists(cacheFile))
+        {
+            System.out.println("Found YGOProDeckAPI Cache! - returning cached cards and starting background refresh task!");
+            startCacheRefreshTask();
+            return getCachedCards();
+        }
+        System.out.println("No YGOProDeckAPI data cached - YGOProDeck has over 22MB of Raw JSON, and Anton has not optimized his code\nThis will take a long while... Have a cup of coffee or something...");
+        ArrayList<Card> cards = parseCardJson(getAllCardsJson());
+        generateCache(cards);
+        return cards;
+
+    }
+
+    private String getAllCardsJson()
+    {
         //Endpoint "cardinfo.php"
         ApiResponse response = null;
         try {
@@ -33,20 +51,19 @@ public class YuGiOhProDeckAPI extends Api implements CardDataAPI
         catch (IOException ioException) {
             System.err.println("[" + getClass().getName() + "] - HTTP request was interrupted - No cards could be loaded...");
             System.err.println(ioException.getMessage());
-            return new ArrayList<>();
+            return null;
         }
         catch (InterruptedException ex)
         {
             System.err.println("[" + getClass().getName() + "] - HTTP request was interrupted - No cards could be loaded...");
             System.err.println(ex.getMessage());
-            return new ArrayList<>();
+            return null;
         }
-        return parseCardJson(response.getResponseBody());
+        return response.getResponseBody();
     }
 
     private ArrayList<Card> parseCardJson(String jsonData)
     {
-        System.out.println("JSON data downloaded from API - Starting parse... - YGOProDeck has over 22MB of Raw JSON, and Anton has not optimized his code\nThis will take a long while... Have a cup of coffee or something...");
         try {
             ArrayList<YGOProAPICard> cards = new ArrayList<>();
             long timerStart = System.currentTimeMillis();
@@ -103,6 +120,101 @@ public class YuGiOhProDeckAPI extends Api implements CardDataAPI
         }
     }
 
+    ArrayList<Card> getCachedCards()
+    {
+        long timerStart = System.currentTimeMillis();
+        ArrayList<Card> cachedCards = new ArrayList<>();
+        try {
+
+            JSONData parsedCache = JSONParser.parseJson(FileIO.readData(cacheFile), "cards");
+            JSONDataEntry<JSONArray> arrayDataEntry = ((JSONDataEntry<JSONArray>) parsedCache.getAt("cards"));
+
+            for (int i = 0; i < arrayDataEntry.getData().size(); i++) {
+
+                JSONDataEntry entry = arrayDataEntry.getData().get(i);
+                JSONObject obj = ((JSONObject) entry.getData());
+                ArrayList<String> imgUrls = new ArrayList<>();
+                try {
+                    JSONDataEntry<JSONArray> cardImageUrlObj = (JSONDataEntry<JSONArray>) obj.getAt("imageUrls");
+                    if (cardImageUrlObj != null) {
+                        JSONArray cardImages = cardImageUrlObj.getData();
+
+                        for (int z = 0; z < cardImages.size(); z++) {
+                            imgUrls.add(cardImages.get(z).getString());
+                        }
+                    }
+                } catch (Exception e) {
+                    System.err.println("Failed to fetch images for card - attempting to ignore");
+                    e.printStackTrace();
+                }
+                YuGiOhCard card = new YuGiOhCard(
+                        obj.getAt("name") == null ? null : obj.getAt("name").getString(),
+                        obj.getAt("desc") == null ? null : obj.getAt("desc").getString(),
+                        obj.getAt("atk") == null ? -1 : obj.getAt("atk").getInt(),
+                        obj.getAt("def") == null ? -1 : obj.getAt("def").getInt(),
+                        imgUrls,
+                        obj.getAt("level") == null ? -1 : obj.getAt("level").getInt(),
+                        obj.getAt("race") == null ? null : obj.getAt("race").getString(),
+                        obj.getAt("attribute") == null ? null : obj.getAt("attribute").getString(),
+                        obj.getAt("type") == null ? null : obj.getAt("type").getString(),
+                        obj.getAt("frameType") == null ? null : obj.getAt("frameType").getString(),
+                        obj.getAt("humanReadableCardType") == null ? null : obj.getAt("humanReadableCardType").getString(),
+                        obj.getAt("archeType") == null ? null : obj.getAt("archeType").getString(),
+                        obj.getAt("typeLine") == null ? null : obj.getAt("typeLine").getArrayOfStringsOrStringAsString(),
+                        obj.getAt("url") == null ? null : obj.getAt("url").getString()
+                );
+
+                cachedCards.add(card);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        long timerEnd = System.currentTimeMillis();
+        System.out.println("Cached JSON Parsed! - Took: " + (timerEnd-timerStart)/1000 + " Seconds to load on disk cache!");
+        return cachedCards;
+    }
+
+    public void cacheCards()
+    {
+        generateCache(parseCardJson(getAllCardsJson()));
+    }
+    public void startCacheRefreshTask()
+    {
+        System.out.println("YGOProDeckAPI - Processing the full data in the background - This may take a long while!");
+        Task<Void> task = new Task<>() {
+            @Override
+            protected Void call() {
+                cacheCards();
+                return null;
+            }
+        };
+
+        task.setOnSucceeded(event -> {
+            System.out.println("Background YGOProDeckAPI data update complete!");
+        });
+
+        task.setOnFailed(event -> {
+            task.getException().printStackTrace();
+        });
+
+        Thread thread = new Thread(task);
+        thread.setDaemon(true);
+        thread.start();
+    }
+    public void generateCache(ArrayList<Card> ygoCards)
+    {
+        String cacheJson = JSONEncoder.toJson(ygoCards.toArray());
+        try {
+            FileIO.writeData("ygoCache.json", cacheJson,false);
+        }
+        catch (Exception e)
+        {
+            System.err.println("Something went wrong");
+            e.printStackTrace();
+        }
+    }
     public ArrayList<Card> transformToNonApiVersion(ArrayList<YGOProAPICard> ygoProdeckApiCards)
     {
         ArrayList<Card> cards = new ArrayList<>();

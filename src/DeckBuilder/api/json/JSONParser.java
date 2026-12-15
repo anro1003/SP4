@@ -9,8 +9,22 @@ import java.util.Map;
 public class JSONParser {
     // I cannot belive this isn't built in..... Wow... I'm on overtime now TwT
 
+    public static JSONData parseJson(String json, String nameForAnonymousOuterArray) throws InvalidJSONException
+    {
+        if(json.charAt(0) == '[')
+        {
+            json = "{\""+nameForAnonymousOuterArray+"\":" + json + "}";
+        }
+        return new JSONData(parseLayer(json,false));
+
+    }
+
     public static JSONData parseJson(String json) throws InvalidJSONException
     {
+        if(json.charAt(0) == '[')
+        {
+            return new JSONData(parseLayer(json,true));
+        }
          return new JSONData(parseLayer(json,false));
 
     }

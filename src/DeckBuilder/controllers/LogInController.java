@@ -54,7 +54,7 @@ public class LogInController extends Controller {
         String password = passwordField.isVisible() ? passwordField.getText() : visiblePasswordTextField.getText();
 
         if (username.isBlank() || password.isBlank()) {
-            showError("Please enter username and password");
+            showError("Login Error","Please enter username and password");
             return;
         }
 
@@ -65,7 +65,7 @@ public class LogInController extends Controller {
             SceneManager.singleton.changeScene("GameView");
 
         } else {
-            showError("Invalid username or password");
+            showError("Login Error","Invalid username or password");
         }
 
     }
@@ -76,12 +76,30 @@ public class LogInController extends Controller {
 
     @FXML
     public void handleCreateAccount(ActionEvent actionEvent) {
+        String username = usernameTextField.getText();
+        String password = passwordField.isVisible() ? passwordField.getText() : visiblePasswordTextField.getText();
+
+        if (username.isBlank() || password.isBlank()) {
+            showError("Login Error","Please enter username and password");
+            return;
+        }
+
+        boolean success = logInModel.registerUser(username,password);
+
+        if (success) {
+            System.out.println("User has been registered successful");
+            logInModel.logIn(username,password);
+            SceneManager.singleton.changeScene("GameView");
+
+        } else {
+            showError("Registration Error","Username might contain illegal characters or user already exists");
+        }
     }
 
-    private void showError(String message) {
+    private void showError(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
 
-        alert.setTitle("Login Error");
+        alert.setTitle(title);
         alert.setHeaderText(null);
         alert.setContentText(message);
 

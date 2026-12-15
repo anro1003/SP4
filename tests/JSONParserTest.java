@@ -1,5 +1,9 @@
+import DeckBuilder.DTO.YuGiOhCard;
 import DeckBuilder.api.json.*;
 import DeckBuilder.exceptions.InvalidJSONException;
+
+import java.util.ArrayList;
+import java.util.Arrays;
 
 public class JSONParserTest {
     private final String testJsonData = "{" +
@@ -9,6 +13,13 @@ public class JSONParserTest {
     public JSONParserTest()
     {
 
+    }
+
+    public void createJsonTest()
+    {
+        YuGiOhCard[] objs = {new YuGiOhCard("TestCard","Some Description",200,600, new ArrayList<>(Arrays.stream(new String[]{"new url.exe"}).toList()),5,"Spell","FAKE","Unlikely","Illegal",null,null,"Dragon/Dragon/Fish","Yes.org"),new YuGiOhCard("TestCard - but shiny","Some Description",200,600, new ArrayList<>(Arrays.stream(new String[]{"new url.exe"}).toList()),5,"Spell","Kinda real ngl","Unlikely","Illegal",null,null,"Dragon/Dragon/Fish","Yes.org")};
+        String json = JSONEncoder.toJson(objs);
+        System.out.println(json);
     }
 
     public void parseTestData()
