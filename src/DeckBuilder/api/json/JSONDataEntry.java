@@ -64,12 +64,12 @@ public class JSONDataEntry<T> {
         {
             return (String)data;
         }
-        if(data.getClass() == JSONArray.class)
+        if(data.getClass() == JSONArray_V2.class)
         {
-            for(int i = 0; i < ((JSONArray)data).size(); i++)
+            for(int i = 0; i < ((JSONArray_V2)data).size(); i++)
             {
-                out+=((JSONArray)data).get(i).getString();
-                if(i < ((JSONArray)data).size()-1)
+                out+=((JSONArray_V2)data).get(i).getString();
+                if(i < ((JSONArray_V2)data).size()-1)
                 {
                     out+='/';
                 }
