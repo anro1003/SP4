@@ -29,5 +29,4 @@ public class DeckBuilderApplication extends Application {
     {
         return DeckBuilderApplication.g_primaryStage;
     }
-
 }
