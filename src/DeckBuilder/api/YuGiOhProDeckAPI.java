@@ -142,7 +142,7 @@ public class YuGiOhProDeckAPI extends Api implements CardDataAPI,WarmCachable
                 YGOProAPICard card = new YGOProAPICard();
                 JSONDataEntry entry = arrayDataEntry.getData().get(i);
                 JSONObject obj = ((JSONObject)entry.getData());
-                card.archeType = obj.getAt("arche_type") == null ? null : obj.getAt("arche_type").getString();
+                card.archeType = obj.getAt("archetype") == null ? null : obj.getAt("archetype").getString();
                 card.atk = obj.getAt("atk") == null ? -1 : obj.getAt("atk").getInt();
                 card.attribute = obj.getAt("attribute") == null ? null : obj.getAt("attribute").getString();
                 card.def = obj.getAt("def") == null ? -1 : obj.getAt("def").getInt();
