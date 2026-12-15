@@ -19,7 +19,7 @@ public class CSVFile {
     private void parseCSV(String data, char separator)
     {
         //Anro1003: I swear to god, the fact that I keep being the one doing parser code, means we will have the slowest project on earth.....
-        String[] lines = data.split("\n");
+        String[] lines = data.split("\\R");
         ArrayList<String> headers = new ArrayList<>();
         Map<String, String> dataMap = new HashMap<>();
         for(int i = 0; i < lines.length; i++)

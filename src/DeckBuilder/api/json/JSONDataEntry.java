@@ -17,11 +17,29 @@ public class JSONDataEntry<T> {
     }
     public int getInt()
     {
-        if(data == null)
+        if (data == null)
         {
             return -1;
         }
-        return (Integer)data;
+
+        if (data instanceof Integer)
+        {
+            return (Integer)data;
+        }
+
+        if (data instanceof String)
+        {
+            try
+            {
+                return Integer.parseInt((String)data);
+            }
+            catch (NumberFormatException e)
+            {
+                return -1;
+            }
+        }
+
+        return -1;
     }
     public double getDouble()
     {

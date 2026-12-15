@@ -14,4 +14,16 @@ public abstract class Card
         this.desc = desc;
         this.cardType = type;
     }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getDesc() {
+        return desc;
+    }
+
+    public CardType getCardType() {
+        return cardType;
+    }
 }

@@ -1,5 +1,7 @@
 package DeckBuilder.Singletons;
 
+import DeckBuilder.Singletons.TCGDataBaseManager;
+
 import DeckBuilder.DTO.Card;
 import DeckBuilder.DTO.TournamentData;
 import DeckBuilder.enums.CardType;

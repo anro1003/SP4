@@ -64,18 +64,17 @@ public class FileIO {
         return oldFile.renameTo(new File(pathTo));
     }
 
-    public static void writeNewLine(String path, String data)
-    {
+    public static void writeNewLine(String path, String data) {
         try {
-            String d = FileIO.readData(path);
-            if(d.charAt(d.length()-1) != '\n')
-            {
-                data = '\n'+data;
+            File file = new File(path);
+
+            if (file.length() > 0) {
+                data = '\n' + data;
             }
-            FileIO.writeData(path,data,true);
-        }
-        catch(Exception e)
-        {
+
+            FileIO.writeData(path, data, true);
+
+        } catch (Exception e) {
             e.printStackTrace();
             System.err.println("Failed to write new line to file....");
         }

@@ -1,12 +1,17 @@
 package DeckBuilder.controllers;
 
+import DeckBuilder.controllers.Controller;
 import DeckBuilder.Singletons.SceneManager;
 import DeckBuilder.Singletons.SessionManager;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
-public class MenuController {
+public class MenuController extends Controller {
+    public MenuController() {
+        super("/ui/MenuView.fxml");
+    }
+
     @FXML
     private Label selectedTCGLabel;
 
