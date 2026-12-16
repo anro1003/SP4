@@ -71,7 +71,8 @@ public class MyDecksController extends Controller {
         deckPopupOverlay.setVisible(false);
         cardPreviewPanel.setVisible(true);
 
-        loadCardsInBackground();
+        createTestDecks(loadAvailableCards());
+
     }
 
     private void openDeckPopup(Deck deck) {
@@ -320,28 +321,6 @@ public class MyDecksController extends Controller {
         }
 
         displayAllDecks();
-    }
-
-    private void loadCardsInBackground() {
-        Task<ArrayList<Card>> task = new Task<>() {
-            @Override
-            protected ArrayList<Card> call() {
-                return loadAvailableCards();
-            }
-        };
-
-        task.setOnSucceeded(event -> {
-            ArrayList<Card> availableCards = task.getValue();
-            createTestDecks(availableCards);
-        });
-
-        task.setOnFailed(event -> {
-            task.getException().printStackTrace();
-        });
-
-        Thread thread = new Thread(task);
-        thread.setDaemon(true);
-        thread.start();
     }
 
 }
