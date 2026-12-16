@@ -1,0 +1,534 @@
+@startuml
+class GameModel {
++ void selectTCG(String)
+}
+
+abstract class Card {
+# String name
+# String desc
+- CardType cardType
++ String getName()
++ String getDesc()
++ CardType getCardType()
+}
+
+
+class JSONData {
+- Map<String,JSONDataEntry> jsonMap
++ Object getAt(String)
+}
+
+
+class YuGiOhProDeckAPI {
+- {static} String apiBase
+- {static} String apiVersion
+- {static} String cacheFile
+- Thread fullLoadTask
+- Thread warmUpTask
+- long warmCacheLoadTime
+- ArrayList<Card> warmCache
++ ArrayList<Card> getAllCards()
+- void loadCache()
++ void warmUpCache(boolean)
+- String getAllCardsJson()
+- ArrayList<Card> parseCardJson(String)
+~ ArrayList<Card> getCachedCards()
++ void cacheCards()
++ void startCacheRefreshTask()
++ void generateCache(ArrayList<Card>)
++ ArrayList<Card> transformToNonApiVersion(ArrayList<YGOProAPICard>)
+}
+
+
+class LogInController {
+- TextField visiblePasswordTextField
+- PasswordField passwordField
+- Button togglePasswordButton
+- Button logInButton
+- Hyperlink forgotPasswordHyperlink
+- Hyperlink createAccountHyperlink
+- TextField usernameTextField
+- LogInModel logInModel
+- void togglePasswordVisibility(ActionEvent)
+- void handleLogin(ActionEvent)
++ void handleForgotPassword(ActionEvent)
++ void handleCreateAccount(ActionEvent)
+- void showError(String,String)
+}
+
+
+class NoSuchRegisteredAPIException {
+}
+class ExtendedStringFeatures {
++ {static} boolean containsAny(String,char[])
++ {static} boolean containsAny(String,String[])
+}
+
+interface WarmCachable {
++ void warmUpCache(boolean)
+}
+
+class UserDTO {
+- String username
+- String base64Hash
+- String base64Salt
++ String getBase64Hash()
++ String getUsername()
++ String getBase64Salt()
+}
+
+
+class InvalidCSVException {
+}
+class DeckBuilderApplication {
+- {static} Stage g_primaryStage
++ {static} void main(String[])
++ void start(Stage)
++ {static} Stage getApplicationStage()
+}
+
+
+abstract class Controller {
+# Scene scene
+- String fxmlPath
++ Scene getScene()
++ String getFxmlPath()
+}
+
+
+class CSVFile {
+- ArrayList<CSVRow> csvData
+- void parseCSV(String,char)
++ ArrayList<CSVRow> getRows()
+}
+
+
+class UnknownJSONDataTypeException {
+}
+interface TournamentDataAPI {
++ ArrayList<TournamentData> getTournamentData()
+}
+
+class JSONObject {
+- Map<String,JSONDataEntry> jsonMap
++ JSONDataEntry getAt(String)
+}
+
+
+class MyDecksModel {
+- List<Deck> decks
+- Deck selectedDeck
++ List<Deck> getDecks()
++ void setDecks(List<Deck>)
++ void addDeck(Deck)
++ boolean removeDeck(Deck)
++ Deck getSelectedDeck()
++ void setSelectedDeck(Deck)
+}
+
+
+class FileIO {
++ {static} String readData(String)
++ {static} ArrayList<String> readDataAsLines(String)
++ {static} void writeData(String,String,boolean)
++ {static} boolean fileExists(String)
++ {static} void createFile(String)
++ {static} boolean moveFile(String,String)
++ {static} void writeNewLine(String,String)
+}
+
+class CSVHelper {
++ {static} CSVFile loadCSVFile(String)
++ {static} CSVFile loadCSVFile(String,char)
+}
+
+enum CardType {
++  YUGIOH
++  POKEMON
+}
+
+class QuickJson {
+- String originalJsonString
+- ArrayList<StringIndexRange> jsonStringIndecies
++ JSONData parseJson(String)
++ Map<String,JSONDataEntry> parseLayer(boolean)
++ Map<String,JSONDataEntry> parseLayer(int,int,boolean)
+- int performDeepBracketSearch(int,int,char,char)
+- boolean inString(int)
++ {static} ArrayList<StringIndexRange> findStrings(String)
+- {static} int min3OnlyPositiveNumbers(int,int,int)
+}
+
+
+class MenuModel {
+}
+class InvalidCSVDataCastException {
+}
+class YGOProAPICard {
++ String race
++ String humanReadableCardType
++ String name
++ String frameType
++ String url
++ ArrayList<String> imageUrls
++ int id
++ String type
++ String desc
++ int atk
++ int def
++ int level
++ String archeType
++ String typeLine
++ String attribute
+}
+
+class TCGDataBaseManager {
++ {static} TCGDataBaseManager singleton
+- Map<CardType,ArrayList<Api>> registeredApis
++ void RegisterAPI(CardType,Api)
++ ArrayList<Card> getCards(CardType)
++ ArrayList<TournamentData> getTournamentData(CardType)
+}
+
+
+class Deck {
+- String name
+- ArrayList<Card> cards
++ String getName()
++ ArrayList<Card> getCards()
++ void addCard(Card)
++ boolean removeCard(Card)
++ int getCardCount()
+}
+
+
+class MyDecksController {
+- MyDecksModel model
+- StackPane deckPopupOverlay
+- Label deckNameLabel
+- Label cardCountLabel
+- ImageView largeCardImage
+- Label cardNameLabel
+- VBox cardAttributes
+- GridPane deckGrid
+- GridPane cardGrid
+- VBox cardPreviewPanel
+- Region darkBackground
++ void initialize()
+- void openDeckPopup(Deck)
+- void displayCards(Deck)
+- void closeDeckPopup()
+- void showCardInfo(String,String,Map<String,String>)
+- void displayCardAttributes(Map<String,String>)
+- void hideCardInfo()
+- void clearDeckGrid()
+- void clearCardGrid()
+- void addDeckToGrid(javafx.scene.Node,int)
+- void addCardToGrid(javafx.scene.Node,int)
+- void clearCardInfo()
+- void clearDeckInfo()
+- Button createDeckButton(Deck)
+- void displayDeck(Deck,int)
+- void displayAllDecks()
+- void deleteDeck()
+- void createDeck()
+- void editDeck()
+- Map<String,String> getCardAttributes(Card)
+- void addAttribute(Map<String,String>,String,String)
+- void updateDeckInfo(Deck)
++ void loadDecks(List<Deck>)
+- ArrayList<Card> loadAvailableCards()
+- void createTestDecks(ArrayList<Card>)
+}
+
+
+class GameController {
+- GameModel model
+- void selectPokemonPocket()
+- void selectYugioh()
+- void selectPokemonTcg()
+- void selectLorcana()
+- void selectDragonballSuper()
+- void selectStarwarsUnlimited()
+- void selectOnePiece()
+- void selectDragonballFusion()
+- void selectBattleSpiritsSaga()
+- void selectRiftbound()
+- void selectDigimon()
+- void selectGundam()
+- void selectTCG(String)
+}
+
+
+class HashResponse {
+- String base64Hash
+- String base64Salt
++ String getHash()
++ String getSalt()
+}
+
+
+abstract class Api {
+# String baseUrl
+# ArrayList<String> headers
++ ApiResponse get(String)
++ ApiResponse post(String,String)
++ String getBaseUrl()
+}
+
+
+class User {
+- String username
++ String getUsername()
+}
+
+
+class SceneManager {
++ {static} SceneManager singleton
+- {static} String fxmlDir
++ Controller changeScene(String)
+}
+
+
+class LogInModel {
+- LogInController logInController
++ boolean logIn(String,String)
++ boolean registerUser(String,String)
+}
+
+
+class MenuController {
+- Label selectedTCGLabel
+- void openMyDecks(ActionEvent)
+- void openBestDecks(ActionEvent)
+- void openCardDatabase(ActionEvent)
+- void changeTCG(ActionEvent)
+- void logout(ActionEvent)
++ void initialize()
+}
+
+
+class UserSystemException {
+}
+class PrimitiveWrapperHelper {
++ {static} PrimitiveWrapperHelper singleton
+- HashSet<Class<?>> wrapperTypes
++ boolean isPrimitiveWrapper(Class<?>)
+}
+
+
+class TournamentData {
+}
+class CSVRow {
+~ Map<String,String> rowData
++ int getInt(String)
++ String getString(String)
++ double getDouble(String)
+}
+
+
+class SessionManager {
++ {static} SessionManager singleton
+- User loggedInUser
+- String selectedTCG
++ boolean registerUser(String,String)
++ boolean logIn(String,String)
++ User getUser()
++ void setSelectedTCG(String)
++ String getSelectedTCG()
++ void logout()
+}
+
+
+class JSONEncoder {
++ {static} String toJson(Object)
+- {static} String nullFieldToJson(Field)
+- {static} String nonJavaInternalObejectToJson(Field,Object)
+- {static} String primitiveFieldToJson(Field,Object)
+- {static} String arrayToJson(Field,Object)
+- {static} String rawArrayToJson(Object[])
+- {static} String rawArrayToJson(Field,Object[])
+}
+
+class YuGiOhCard {
+- int atk
+- int def
+- int level
+- String race
+- String attribute
+- String type
+- String frameType
+- String humanReadableCardType
+- String archeType
+- String typeLine
+- String url
+- ArrayList<String> imageUrls
++ int getAtk()
++ int getDef()
++ ArrayList<String> getImageUrls()
++ int getLevel()
++ String getRace()
++ String getAttribute()
++ String getType()
++ String getFrameType()
++ String getHumanReadableCardType()
++ String getArcheType()
++ String getTypeLine()
++ String getUrl()
++ String getFirstImageUrl()
+}
+
+
+class ApiResponse {
+- int statusCode
+- String responseBody
++ String getResponseBody()
++ int getStatusCode()
+}
+
+
+class UINotFoundException {
+}
+class JSONArray {
+- ArrayList<JSONDataEntry> dataArray
++ JSONDataEntry get(int)
++ int size()
+}
+
+
+class StringIndexRange {
+- int start
+- int end
++ boolean inRange(int)
++ int getStart()
++ int getEnd()
+}
+
+
+class UserSystemHelper {
++ {static} String userStorePath
++ {static} void registerUserToDisk(String,String)
++ {static} boolean validateUser(String,String)
+- {static} boolean checkHash(String,UserDTO)
+- {static} HashResponse hash(String,String)
+- {static} HashResponse hash(String)
+- {static} UserDTO getUserFromDisk(String)
++ {static} boolean hasUser(String)
++ {static} boolean checkIllegalCharacters(String)
++ {static} void createBackupAndRecreateStore(String)
+- {static} void createStoreIfMissing()
+}
+
+
+interface CardDataAPI {
++ ArrayList<Card> getAllCards()
+}
+
+class InvalidJSONException {
+}
+class DeckEditorController {
+- Deck currentDeck
++ void initialize()
++ void setDeck(Deck)
++ void createNewDeck()
++ Deck getCurrentDeck()
++ boolean hasDeck()
+}
+
+
+class JSONDataEntry {
+- T data
+- String name
++ T getData()
++ int getInt()
++ double getDouble()
++ String getString()
++ String getName()
++ String getArrayOfStringsOrStringAsString()
+}
+
+
+
+
+CardDataAPI <|.. YuGiOhProDeckAPI
+WarmCachable <|.. YuGiOhProDeckAPI
+Api <|-- YuGiOhProDeckAPI
+Controller <|-- LogInController
+RuntimeException <|-- NoSuchRegisteredAPIException
+RuntimeException <|-- InvalidCSVException
+Application <|-- DeckBuilderApplication
+RuntimeException <|-- UnknownJSONDataTypeException
+RuntimeException <|-- InvalidCSVDataCastException
+Controller <|-- MyDecksController
+Controller <|-- GameController
+Controller <|-- MenuController
+RuntimeException <|-- UserSystemException
+Card <|-- YuGiOhCard
+RuntimeException <|-- UINotFoundException
+Exception <|-- InvalidJSONException
+Controller <|-- DeckEditorController
+
+LogInController *-- LogInModel
+LogInController --> SceneManager
+LogInModel --> SessionManager
+
+
+GameController *-- GameModel
+GameModel --> SessionManager
+
+MenuController *-- MenuModel
+
+MenuController --> SessionManager
+MenuController --> SceneManager
+
+MyDecksController *-- MyDecksModel
+MyDecksModel --> TCGDataBaseManager
+
+SessionManager *-- UserDTO
+SessionManager --> FileIO
+FileIO --> CSVHelper
+
+CSVHelper ..> CSVFile
+CSVFile *-- CSVRow
+
+YuGiOhProDeckAPI o-- QuickJson
+Api *-- ApiResponse
+YuGiOhProDeckAPI --> JSONEncoder
+QuickJson *-- JSONData
+QuickJson *-- StringIndexRange
+JSONData *-- JSONDataEntry
+JSONData *-- JSONObject
+JSONDataEntry o-- JSONArray
+JSONObject o-- JSONArray
+
+TCGDataBaseManager o-- Api
+SessionManager --> UserSystemHelper
+UserSystemHelper --> FileIO
+UserSystemHelper --> CSVHelper
+UserSystemHelper --> ExtendedStringFeatures
+UserSystemHelper *-- HashResponse
+SessionManager o-- User
+Deck o-- Card
+JSONEncoder --> PrimitiveWrapperHelper
+Api *-- TournamentData
+
+TCGDataBaseManager o-- YuGiOhProDeckAPI
+YuGiOhProDeckAPI *-- YGOProAPICard
+
+SessionManager o-- CardType
+Api o-- CardType
+
+CSVHelper --> InvalidCSVException
+CSVFile --> InvalidCSVDataCastException
+
+QuickJson --> InvalidJSONException
+MyDecksModel o-- Deck
+DeckEditorController *-- DeckEditorModel
+DeckEditorModel o-- Deck
+
+GameController --> SceneManager
+Card *-- CardType
+DeckBuilderApplication --> SceneManager
+UserSystemHelper --> UserSystemException
+SceneManager --> UINotFoundException
+@enduml
