@@ -77,8 +77,15 @@ public class YuGiOhProDeckAPI extends Api implements CardDataAPI,WarmCachable
             forced = true;
         }
         long timeNow = System.currentTimeMillis();
-        if(forced || timeNow-warmCacheLoadTime > 1000*120)
+        long cacheTime = System.currentTimeMillis()-warmCacheLoadTime;
+        boolean cacheExpired = timeNow-warmCacheLoadTime > 1000*100; //100 seconds live time
+        if(forced || cacheExpired)
         {
+            if(cacheExpired)
+            {
+                System.out.println("Cache expired - Getting new data from API!");
+                startCacheRefreshTask();
+            }
             System.out.println("YGOProDeckAPI - Force warming up new cache!");
             Task<Void> task = new Task<>() {
                 @Override
@@ -134,7 +141,7 @@ public class YuGiOhProDeckAPI extends Api implements CardDataAPI,WarmCachable
             QuickJson parser = new QuickJson(jsonData);
             JSONData data = parser.parseJson("cards");
             long timerEnd = System.currentTimeMillis();
-            System.out.println("JSON Parsed!! - Took: " + (timerEnd-timerStart) + " milliseconds");
+            System.out.println("Full API JSON Parsed!! - Took: " + (timerEnd-timerStart) + " milliseconds");
             JSONDataEntry<JSONArray> arrayDataEntry = ((JSONDataEntry<JSONArray>)data.getAt("data"));
             System.out.println("Processing Data array of: " + arrayDataEntry.getData().size() + " entries... This may take a while...");
             for(int i = 0; i < arrayDataEntry.getData().size(); i++)
@@ -283,6 +290,7 @@ public class YuGiOhProDeckAPI extends Api implements CardDataAPI,WarmCachable
         if(warmCache.isEmpty())
         {
             warmCache = new ArrayList<>(ygoCards);
+            warmCacheLoadTime = System.currentTimeMillis();
         }
         String cacheJson = JSONEncoder.toJson(ygoCards.toArray());
         try {
