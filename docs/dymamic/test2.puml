@@ -531,4 +531,5 @@ Card *-- CardType
 DeckBuilderApplication --> SceneManager
 UserSystemHelper --> UserSystemException
 SceneManager --> UINotFoundException
+JSONEncoder --> UnknownJSONDataTypeException
 @enduml
